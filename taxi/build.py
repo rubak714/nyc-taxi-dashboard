@@ -1,0 +1,141 @@
+"""Clean the raw trips with DuckDB and write the small summary files the dashboard reads.
+
+DuckDB queries the Parquet files in place, so the trips are never loaded into Python.
+"""
+
+import argparse
+import time
+from pathlib import Path
+
+import duckdb
+
+RAW = Path("data/raw")
+SUMMARY = Path("data/summary")
+
+# Checked in order. A row is counted under the first rule it breaks, so the
+# removed counts add up exactly: raw rows = kept rows + every rule's rows.
+# IS NOT TRUE makes a missing value fail the check instead of slipping through.
+RULES: list[tuple[str, str]] = [
+    ("Pickup outside the file's month", "(date_trunc('month', pickup) = file_month) IS NOT TRUE"),
+    ("Drop-off not after pickup", "(dropoff > pickup) IS NOT TRUE"),
+    ("Longer than 6 hours", "minutes > 360"),
+    ("Zero or negative distance", "(miles > 0) IS NOT TRUE"),
+    ("Average speed above 80 mph", "miles / (minutes / 60) > 80"),
+    ("Zero or negative fare (refunds, voids)", "(fare > 0) IS NOT TRUE"),
+]
+
+
+def trips_sql(raw: Path) -> str:
+    """One row per raw trip, with `problem` naming the first broken rule (NULL = keep)."""
+    cases = "\n".join(
+        f"            WHEN {test} THEN '{name.replace(chr(39), chr(39) * 2)}'"
+        for name, test in RULES
+    )
+    files = (raw / "yellow_tripdata_*.parquet").as_posix()
+    return f"""
+    WITH source AS (
+        SELECT
+            tpep_pickup_datetime  AS pickup,
+            tpep_dropoff_datetime AS dropoff,
+            date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 AS minutes,
+            trip_distance AS miles,
+            fare_amount   AS fare,
+            PULocationID  AS zone_id,
+            strptime(
+                regexp_extract(filename, '(\\d{{4}}-\\d{{2}})\\.parquet$', 1) || '-01', '%Y-%m-%d'
+            ) AS file_month
+        FROM read_parquet('{files}', filename = true, union_by_name = true)
+    )
+    SELECT *,
+        CASE
+{cases}
+        END AS problem
+    FROM source
+    """
+
+
+def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
+    out.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    con.execute(f"CREATE VIEW trips AS {trips_sql(raw)}")
+
+    def write(name: str, query: str) -> None:
+        target = (out / name).as_posix()
+        con.execute(f"COPY ({query}) TO '{target}' (FORMAT parquet, COMPRESSION zstd)")
+
+    # Trips and totals per month x weekday x hour x zone. Totals, not averages, so
+    # any filter can re-aggregate them correctly. isodow: 1 = Monday.
+    write(
+        "trips.parquet",
+        """
+        SELECT
+            strftime(file_month, '%Y-%m')   AS month,
+            isodow(pickup)::TINYINT         AS weekday,
+            hour(pickup)::TINYINT           AS hour,
+            zone_id::SMALLINT               AS zone_id,
+            count(*)::INTEGER               AS trips,
+            round(sum(fare), 2)             AS fare,
+            round(sum(miles), 2)            AS miles,
+            round(sum(minutes), 1)          AS minutes
+        FROM trips
+        WHERE problem IS NULL
+        GROUP BY ALL
+        ORDER BY month, zone_id, weekday, hour
+        """,
+    )
+    # How many Mondays, Tuesdays... each month has. Needed for trips *per day*.
+    write(
+        "days.parquet",
+        """
+        SELECT strftime(file_month, '%Y-%m') AS month,
+               isodow(pickup)::TINYINT AS weekday,
+               count(DISTINCT pickup::DATE)::TINYINT AS days
+        FROM trips
+        WHERE problem IS NULL
+        GROUP BY ALL
+        ORDER BY ALL
+        """,
+    )
+    write(
+        "cleaning.parquet",
+        """
+        SELECT strftime(file_month, '%Y-%m') AS month,
+               coalesce(problem, 'Kept') AS outcome,
+               count(*) AS trips
+        FROM trips
+        GROUP BY ALL
+        ORDER BY ALL
+        """,
+    )
+    zones = (raw / "taxi_zone_lookup.csv").as_posix()
+    write(
+        "zones.parquet",
+        f"""
+        SELECT LocationID::SMALLINT AS zone_id, Borough AS borough, Zone AS zone
+        FROM read_csv('{zones}', header = true, nullstr = '')
+        ORDER BY zone_id
+        """,
+    )
+    report = con.execute(
+        f"""SELECT outcome, sum(trips)::BIGINT FROM '{(out / "cleaning.parquet").as_posix()}'
+            GROUP BY outcome ORDER BY 2 DESC"""
+    ).fetchall()
+    return dict(report)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw", type=Path, default=RAW)
+    parser.add_argument("--out", type=Path, default=SUMMARY)
+    args = parser.parse_args()
+
+    start = time.perf_counter()
+    report = build(args.raw, args.out)
+    total = sum(report.values())
+    print(f"{total:,} raw rows cleaned and summarised in {time.perf_counter() - start:.1f}s")
+    for outcome, trips in report.items():
+        print(f"  {trips:>12,}  {trips / total:7.3%}  {outcome}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,157 @@
+"""Altair charts. One blue for bars and lines; the heatmap uses a light-to-dark blue ramp."""
+
+import altair as alt
+import pandas as pd
+
+from taxi.queries import WEEKDAYS
+
+BLUE = "#257de0"
+RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
+INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+
+# 0 -> "12 am", 13 -> "1 pm"
+HOUR_LABEL = "(datum.value % 12 || 12) + (datum.value < 12 ? ' am' : ' pm')"
+PER_DAY = alt.Tooltip("trips_per_day:Q", title="Trips per day", format=",.0f")
+
+
+def _style(chart: alt.Chart) -> alt.Chart:
+    return (
+        chart.configure_view(stroke=None)
+        .configure_axis(
+            labelColor=MUTED,
+            titleColor=MUTED,
+            titleFontWeight="normal",
+            gridColor=GRID,
+            domainColor=GRID,
+            ticks=False,
+            labelPadding=6,
+            labelFontSize=12,
+            titleFontSize=12,
+        )
+        .configure_legend(labelColor=MUTED, titleColor=MUTED, titleFontWeight="normal")
+    )
+
+
+def clock(hour: int) -> str:
+    return f"{hour % 12 or 12} {'am' if hour < 12 else 'pm'}"
+
+
+def hour_bars(df: pd.DataFrame) -> alt.Chart:
+    df = df.assign(clock=df["hour"].map(clock))
+    base = alt.Chart(df).encode(
+        x=alt.X(
+            "hour:O",
+            title=None,
+            axis=alt.Axis(labelExpr=HOUR_LABEL, labelAngle=0, values=list(range(0, 24, 3))),
+        ),
+        y=alt.Y("trips_per_day:Q", title="Trips per day", axis=alt.Axis(format="~s", tickCount=5)),
+        tooltip=[
+            alt.Tooltip("clock:N", title="Pickup hour"),
+            PER_DAY,
+            alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
+        ],
+    )
+    bars = base.mark_bar(color=BLUE, size=16, cornerRadiusEnd=4)
+    peak = (
+        base.transform_window(
+            rank="row_number()", sort=[alt.SortField("trips_per_day", order="descending")]
+        )
+        .transform_filter("datum.rank == 1")
+        .mark_text(dy=-8, color=INK, fontSize=12)
+        .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
+    )
+    return _style((bars + peak).properties(height=300))
+
+
+def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:
+    df = df.assign(day=df["weekday"].map(lambda d: WEEKDAYS[d - 1]), clock=df["hour"].map(clock))
+    return _style(
+        alt.Chart(df)
+        .mark_rect(stroke="white", strokeWidth=2, cornerRadius=2)
+        .encode(
+            x=alt.X(
+                "hour:O",
+                title=None,
+                axis=alt.Axis(
+                    labelExpr=HOUR_LABEL, labelAngle=0, values=list(range(0, 24, 3)), domain=False
+                ),
+            ),
+            y=alt.Y("day:O", title=None, sort=WEEKDAYS, axis=alt.Axis(domain=False)),
+            color=alt.Color(
+                "trips_per_day:Q",
+                title="Trips per hour",
+                scale=alt.Scale(range=RAMP, domainMin=0),
+                legend=alt.Legend(orient="bottom", format="~s", gradientLength=220),
+            ),
+            tooltip=[
+                alt.Tooltip("day:N", title="Weekday"),
+                alt.Tooltip("clock:N", title="Pickup hour"),
+                alt.Tooltip("trips_per_day:Q", title="Average trips", format=",.0f"),
+            ],
+        )
+        .properties(height=300)
+    )
+
+
+def month_line(df: pd.DataFrame) -> alt.Chart:
+    df = df.assign(date=pd.to_datetime(df["month"] + "-01"))
+    base = alt.Chart(df).encode(
+        x=alt.X(
+            "yearmonth(date):T",
+            title=None,
+            axis=alt.Axis(format="%b", tickCount="month", grid=False, labelAngle=0),
+        ),
+        y=alt.Y(
+            "trips_per_day:Q",
+            title="Trips per day",
+            scale=alt.Scale(zero=True),
+            axis=alt.Axis(format="~s", tickCount=5),
+        ),
+        tooltip=[
+            alt.Tooltip("yearmonth(date):T", title="Month", format="%B %Y"),
+            PER_DAY,
+            alt.Tooltip("trips:Q", title="Total trips", format=","),
+            alt.Tooltip("avg_fare:Q", title="Average fare", format="$.2f"),
+            alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
+        ],
+    )
+    line = base.mark_line(color=BLUE, strokeWidth=2, strokeJoin="round", strokeCap="round")
+    dots = base.mark_circle(color=BLUE, size=90, stroke="white", strokeWidth=2, opacity=1)
+    # Label only the busiest and quietest months.
+    ends = [alt.SortField("trips_per_day", order="descending")]
+    labels = (
+        base.transform_window(rank="row_number()", sort=ends)
+        .transform_joinaggregate(n="count()")
+        .transform_filter("datum.rank == 1 || datum.rank == datum.n")
+        .mark_text(dy=-14, color=INK, fontSize=12)
+        .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
+    )
+    return _style((line + dots + labels).properties(height=300))
+
+
+def zone_bars(df: pd.DataFrame) -> alt.Chart:
+    base = alt.Chart(df).encode(
+        y=alt.Y(
+            "zone:N",
+            title=None,
+            sort=None,
+            axis=alt.Axis(labelLimit=220, labelColor=INK, domain=False),
+        ),
+        x=alt.X(
+            "trips_per_day:Q",
+            axis=None,
+            scale=alt.Scale(domain=[0, float(df["trips_per_day"].max()) * 1.12]),
+        ),
+        tooltip=[
+            alt.Tooltip("zone:N", title="Zone"),
+            alt.Tooltip("borough:N", title="Borough"),
+            PER_DAY,
+            alt.Tooltip("trips:Q", title="Total trips", format=","),
+            alt.Tooltip("share:Q", title="Share of trips", format=".1%"),
+        ],
+    )
+    bars = base.mark_bar(color=BLUE, size=14, cornerRadiusEnd=4)
+    labels = base.mark_text(align="left", dx=6, color=MUTED, fontSize=12).encode(
+        text=alt.Text("trips_per_day:Q", format=",.0f")
+    )
+    return _style((bars + labels).properties(height=max(120, 26 * len(df))))

@@ -1,0 +1,136 @@
+"""NYC Taxi Dashboard: when and where yellow taxis get busy."""
+
+import datetime as dt
+from pathlib import Path
+
+import streamlit as st
+
+from taxi import charts, queries
+from taxi.queries import WEEKDAYS, Filters
+
+SUMMARY = Path(__file__).parent / "data" / "summary"
+
+st.set_page_config(page_title="NYC Taxi Dashboard", page_icon="🚕", layout="wide")
+
+
+@st.cache_resource
+def database():
+    return queries.connect(SUMMARY)
+
+
+def month_name(month: str, style: str = "%b %Y") -> str:
+    return dt.datetime.strptime(month, "%Y-%m").strftime(style)
+
+
+def table(df) -> None:
+    with st.expander("View as table"):
+        st.dataframe(df, hide_index=True, width="stretch")
+
+
+if not (SUMMARY / "trips.parquet").exists():
+    st.error("No summary data yet. Run `python -m taxi.download`, then `python -m taxi.build`.")
+    st.stop()
+
+con = database()
+all_months = queries.months(con)
+
+st.title("When and where NYC yellow taxis get busy")
+
+f_month, f_day, f_borough = st.columns([3, 4, 2])
+month_range = (
+    f_month.select_slider(
+        "Months", all_months, value=(all_months[0], all_months[-1]), format_func=month_name
+    )
+    if len(all_months) > 1
+    else (all_months[0], all_months[0])
+)
+picked_days = f_day.pills(
+    "Weekdays",
+    range(1, 8),
+    selection_mode="multi",
+    default=range(1, 8),
+    format_func=lambda d: WEEKDAYS[d - 1],
+)
+borough = f_borough.selectbox("Pickup borough", ["All boroughs", *queries.boroughs(con)])
+
+if not picked_days:
+    st.info("Pick at least one weekday to see the charts.")
+    st.stop()
+
+filters = Filters(
+    months=tuple(m for m in all_months if month_range[0] <= m <= month_range[1]),
+    weekdays=tuple(sorted(picked_days)),
+    borough=None if borough == "All boroughs" else borough,
+)
+
+totals = queries.totals(con, filters)
+if not totals["trips"]:
+    st.info("No trips match these filters.")
+    st.stop()
+
+hours = queries.by_hour(con, filters)
+peak = int(hours.loc[hours["trips"].idxmax(), "hour"])
+
+tiles = st.columns(5)
+tiles[0].metric(
+    "Trips",
+    f"{totals['trips'] / 1e6:.1f}M" if totals["trips"] >= 1e6 else f"{int(totals['trips']):,}",
+)
+tiles[1].metric("Trips per day", f"{totals['trips_per_day']:,.0f}")
+tiles[2].metric("Busiest pickup hour", f"{charts.clock(peak)} to {charts.clock((peak + 1) % 24)}")
+tiles[3].metric("Average fare", f"${totals['avg_fare']:.2f}", help="Metered fare, before tips.")
+tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_minutes']:.0f} min")
+
+left, right = st.columns(2, gap="large")
+with left:
+    st.subheader("Pickups by hour")
+    st.altair_chart(charts.hour_bars(hours), width="stretch")
+    table(hours)
+with right:
+    st.subheader("Pickups by weekday and hour")
+    grid = queries.by_weekday_hour(con, filters)
+    st.altair_chart(charts.weekday_heatmap(grid), width="stretch")
+    table(grid.assign(weekday=grid["weekday"].map(lambda d: WEEKDAYS[d - 1])))
+
+left, right = st.columns(2, gap="large")
+with left:
+    st.subheader("Busiest pickup zones")
+    zones = queries.top_zones(con, filters)
+    st.caption("Average trips per day")
+    st.altair_chart(charts.zone_bars(zones), width="stretch")
+    table(zones)
+with right:
+    st.subheader("Month by month")
+    by_month = queries.by_month(con, filters)
+    if len(by_month) > 1:
+        st.caption("Per day, so short and long months compare fairly")
+        st.altair_chart(charts.month_line(by_month), width="stretch")
+    else:
+        st.caption("Widen the month range to compare months.")
+    table(by_month)
+
+    st.subheader("What was cleaned out")
+    report = queries.cleaning_report(con, filters.months)
+    raw_rows = int(report["trips"].sum())
+    kept = int(report.loc[report["outcome"] == "Kept", "trips"].sum())
+    st.markdown(
+        f"{raw_rows - kept:,} of {raw_rows:,} raw rows "
+        f"({(raw_rows - kept) / raw_rows:.1%}) were removed in these months."
+    )
+    removed = report[report["outcome"] != "Kept"].assign(share=lambda d: d["share"] * 100)
+    st.dataframe(
+        removed,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "outcome": "Reason",
+            "trips": st.column_config.NumberColumn("Rows removed", format="localized"),
+            "share": st.column_config.NumberColumn("Share of raw rows", format="%.2f%%"),
+        },
+    )
+
+st.caption(
+    "Source: [NYC Taxi & Limousine Commission trip records]"
+    "(https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Yellow taxis only; "
+    "ride-hail and green cabs are not included."
+)

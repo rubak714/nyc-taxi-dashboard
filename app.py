@@ -78,7 +78,9 @@ tiles[0].metric(
 )
 tiles[1].metric("Trips per day", f"{totals['trips_per_day']:,.0f}")
 tiles[2].metric("Busiest pickup hour", f"{charts.clock(peak)} to {charts.clock((peak + 1) % 24)}")
-tiles[3].metric("Average fare", f"${totals['avg_fare']:.2f}", help="Metered fare, before tips.")
+tiles[3].metric(
+    "Average fare", f"${totals['avg_fare']:.2f}", help="Before tips, tolls and surcharges."
+)
 tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_minutes']:.0f} min")
 
 left, right = st.columns(2, gap="large")
@@ -116,6 +118,11 @@ with right:
     st.markdown(
         f"{raw_rows - kept:,} of {raw_rows:,} raw rows "
         f"({(raw_rows - kept) / raw_rows:.1%}) were removed in these months."
+    )
+    st.markdown(
+        f"In the trips shown, {int(totals['no_fare']):,} have an unusable fare and "
+        f"{int(totals['no_time']):,} an unusable duration. They count as pickups but are "
+        "left out of the fare, duration and speed averages."
     )
     removed = report[report["outcome"] != "Kept"].assign(share=lambda d: d["share"] * 100)
     st.dataframe(

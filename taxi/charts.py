@@ -11,6 +11,8 @@ INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
 # 0 -> "12 am", 13 -> "1 pm"
 HOUR_LABEL = "(datum.value % 12 || 12) + (datum.value < 12 ? ' am' : ' pm')"
+# 0, 500, 2k
+COUNT_LABEL = "datum.value >= 1000 ? format(datum.value, '~s') : format(datum.value, ',')"
 PER_DAY = alt.Tooltip("trips_per_day:Q", title="Trips per day", format=",.0f")
 
 
@@ -44,14 +46,18 @@ def hour_bars(df: pd.DataFrame) -> alt.Chart:
             title=None,
             axis=alt.Axis(labelExpr=HOUR_LABEL, labelAngle=0, values=list(range(0, 24, 3))),
         ),
-        y=alt.Y("trips_per_day:Q", title="Trips per day", axis=alt.Axis(format="~s", tickCount=5)),
+        y=alt.Y(
+            "trips_per_day:Q",
+            title="Trips per day",
+            axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5),
+        ),
         tooltip=[
             alt.Tooltip("clock:N", title="Pickup hour"),
             PER_DAY,
             alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
         ],
     )
-    bars = base.mark_bar(color=BLUE, size=16, cornerRadiusEnd=4)
+    bars = base.mark_bar(color=BLUE, width={"band": 0.72}, cornerRadiusEnd=4)
     peak = (
         base.transform_window(
             rank="row_number()", sort=[alt.SortField("trips_per_day", order="descending")]
@@ -81,7 +87,7 @@ def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:
                 "trips_per_day:Q",
                 title="Trips per hour",
                 scale=alt.Scale(range=RAMP, domainMin=0),
-                legend=alt.Legend(orient="bottom", format="~s", gradientLength=220),
+                legend=alt.Legend(orient="bottom", labelExpr=COUNT_LABEL, gradientLength=220),
             ),
             tooltip=[
                 alt.Tooltip("day:N", title="Weekday"),
@@ -89,7 +95,7 @@ def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:
                 alt.Tooltip("trips_per_day:Q", title="Average trips", format=",.0f"),
             ],
         )
-        .properties(height=300)
+        .properties(height=alt.Step(31))
     )
 
 
@@ -99,13 +105,14 @@ def month_line(df: pd.DataFrame) -> alt.Chart:
         x=alt.X(
             "yearmonth(date):T",
             title=None,
+            scale=alt.Scale(padding=32),  # room for a label on the first or last month
             axis=alt.Axis(format="%b", tickCount="month", grid=False, labelAngle=0),
         ),
         y=alt.Y(
             "trips_per_day:Q",
             title="Trips per day",
             scale=alt.Scale(zero=True),
-            axis=alt.Axis(format="~s", tickCount=5),
+            axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5),
         ),
         tooltip=[
             alt.Tooltip("yearmonth(date):T", title="Month", format="%B %Y"),
@@ -117,15 +124,17 @@ def month_line(df: pd.DataFrame) -> alt.Chart:
     )
     line = base.mark_line(color=BLUE, strokeWidth=2, strokeJoin="round", strokeCap="round")
     dots = base.mark_circle(color=BLUE, size=90, stroke="white", strokeWidth=2, opacity=1)
-    # Label only the busiest and quietest months.
-    ends = [alt.SortField("trips_per_day", order="descending")]
-    labels = (
-        base.transform_window(rank="row_number()", sort=ends)
-        .transform_joinaggregate(n="count()")
-        .transform_filter("datum.rank == 1 || datum.rank == datum.n")
-        .mark_text(dy=-14, color=INK, fontSize=12)
-        .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
-    )
+    # Label only the busiest month (above its dot) and the quietest (below).
+    busiest, quietest = df["trips_per_day"].idxmax(), df["trips_per_day"].idxmin()
+
+    def label(row: int, dy: int) -> alt.Chart:
+        return (
+            base.properties(data=df.loc[[row]])
+            .mark_text(dy=dy, color=INK, fontSize=12)
+            .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
+        )
+
+    labels = label(busiest, -14) + label(quietest, 18)
     return _style((line + dots + labels).properties(height=300))
 
 

@@ -12,33 +12,34 @@ from taxi.queries import Filters
 
 JAN, FEB = "2025-01", "2025-02"
 
-# pickup, dropoff, miles, fare, zone
+# pickup, dropoff, miles, fare, zone, payment type
 JANUARY = [
-    ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 10.0, 1),  # Monday
-    ("2025-01-06 08:30", "2025-01-06 08:40", 4.0, 20.0, 1),  # Monday
-    ("2025-01-13 08:00", "2025-01-13 08:10", 2.0, 10.0, 2),  # Monday
-    ("2025-01-11 23:55", "2025-01-12 00:05", 1.0, 12.0, 2),  # Saturday, ends Sunday
-    ("2025-01-13 09:00", "2025-01-13 09:10", 1.0, 10.0, 264),  # Monday, unknown zone
+    ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 10.0, 1, 1),  # Monday
+    ("2025-01-06 08:30", "2025-01-06 08:40", 4.0, 20.0, 1, 1),  # Monday
+    ("2025-01-13 08:00", "2025-01-13 08:10", 2.0, 10.0, 2, 1),  # Monday
+    ("2025-01-11 23:55", "2025-01-12 00:05", 1.0, 12.0, 2, 1),  # Saturday, ends Sunday
+    ("2025-01-13 09:00", "2025-01-13 09:10", 1.0, 10.0, 264, 1),  # Monday, unknown zone
     # One row per cleaning rule, in the order of RULES
-    ("2024-12-31 23:59", "2025-01-01 00:10", 2.0, 10.0, 1),
-    ("2025-01-07 08:00", "2025-01-07 08:00", 2.0, 10.0, 1),
-    ("2025-01-07 08:00", "2025-01-07 14:01", 2.0, 10.0, 1),
-    ("2025-01-07 08:00", "2025-01-07 08:10", 0.0, 10.0, 1),
-    ("2025-01-07 08:00", "2025-01-07 08:10", 50.0, 10.0, 1),
-    ("2025-01-07 08:00", "2025-01-07 08:10", 2.0, -10.0, 1),
+    ("2024-12-31 23:59", "2025-01-01 00:10", 2.0, 10.0, 1, 1),
+    ("2025-01-07 08:00", "2025-01-07 08:10", 2.0, -10.0, 1, 2),
+    ("2025-01-07 08:00", "2025-01-07 07:59", 2.0, 10.0, 1, 1),
+    ("2025-01-07 08:00", "2025-01-07 14:01", 2.0, 10.0, 1, 1),
+    ("2025-01-07 08:00", "2025-01-07 08:10", 0.0, 10.0, 1, 1),
+    ("2025-01-07 08:00", "2025-01-07 08:10", 50.0, 10.0, 1, 1),
     # Breaks two rules: counted once, under the first
-    ("2025-01-07 08:00", "2025-01-07 08:10", 0.0, -10.0, 1),
+    ("2025-01-07 08:00", "2025-01-07 08:10", 0.0, -10.0, 1, 2),
 ]
-FEBRUARY = [("2025-02-03 08:00", "2025-02-03 08:10", 2.0, 10.0, 1)]
+FEBRUARY = [("2025-02-03 08:00", "2025-02-03 08:10", 2.0, 10.0, 1, 1)]
 
 
 def write_month(path: Path, rows) -> None:
     con = duckdb.connect()
     con.execute(
         """CREATE TABLE t (tpep_pickup_datetime TIMESTAMP, tpep_dropoff_datetime TIMESTAMP,
-           trip_distance DOUBLE, fare_amount DOUBLE, PULocationID INTEGER)"""
+           trip_distance DOUBLE, fare_amount DOUBLE, PULocationID INTEGER,
+           payment_type BIGINT)"""
     )
-    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?)", rows)
+    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?, ?)", rows)
     con.execute(f"COPY t TO '{path.as_posix()}' (FORMAT parquet)")
 
 
@@ -59,24 +60,44 @@ def built(tmp_path_factory):
 def test_each_bad_row_is_counted_once_under_its_first_rule(built):
     report, _ = built
     names = [name for name, _ in RULES]
-    expected = dict.fromkeys(names, 1) | {"Kept": 6, "Zero or negative distance": 2}
+    expected = dict.fromkeys(names, 1) | {"Kept": 6, "Refund or correction entry": 2}
     assert report == expected
     assert sum(report.values()) == len(JANUARY) + len(FEBRUARY)
+
+
+ZONES_CSV = "LocationID,Borough,Zone,service_zone\n1,Manhattan,Midtown,Y\n"
 
 
 def test_missing_values_are_removed_not_kept(tmp_path):
     write_month(
         tmp_path / f"yellow_tripdata_{JAN}.parquet",
         [
-            ("2025-01-06 08:00", "2025-01-06 08:10", None, 10.0, 1),
-            ("2025-01-06 08:00", None, 2.0, 10.0, 1),
-            ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, None, 1),
+            ("2025-01-06 08:00", "2025-01-06 08:10", None, 10.0, 1, 1),
+            ("2025-01-06 08:00", None, 2.0, 10.0, 1, 1),
         ],
     )
-    (tmp_path / "taxi_zone_lookup.csv").write_text(
-        "LocationID,Borough,Zone,service_zone\n1,M,Z,Y\n"
-    )
+    (tmp_path / "taxi_zone_lookup.csv").write_text(ZONES_CSV)
     assert "Kept" not in build(tmp_path, tmp_path / "out")
+
+
+def test_real_trips_with_one_bad_field_count_but_do_not_skew_averages(tmp_path):
+    write_month(
+        tmp_path / f"yellow_tripdata_{JAN}.parquet",
+        [
+            ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 10.0, 1, 1),
+            ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, -4.0, 1, 0),  # flex, bad fare
+            ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 863372.12, 1, 1),  # typo fare
+            ("2025-01-06 08:00", "2025-01-06 08:00", 9.0, 10.0, 1, 1),  # no drop-off time
+        ],
+    )
+    (tmp_path / "taxi_zone_lookup.csv").write_text(ZONES_CSV)
+    assert build(tmp_path, tmp_path / "out") == {"Kept": 4}
+    con = queries.connect(tmp_path / "out")
+    totals = queries.totals(con, Filters((JAN,)))
+    assert (totals["trips"], totals["avg_fare"], totals["avg_minutes"]) == (4, 10.0, 10.0)
+    assert (totals["no_fare"], totals["no_time"]) == (2, 1)
+    # 6 timed miles in 30 minutes; the 9 untimed miles must not inflate the speed
+    assert queries.by_hour(con, Filters((JAN,))).loc[8, "mph"] == 12.0
 
 
 def test_hours_are_averaged_over_the_selected_days_only(built):

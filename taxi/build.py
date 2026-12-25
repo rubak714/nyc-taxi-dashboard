@@ -12,17 +12,27 @@ import duckdb
 RAW = Path("data/raw")
 SUMMARY = Path("data/summary")
 
-# Checked in order. A row is counted under the first rule it breaks, so the
-# removed counts add up exactly: raw rows = kept rows + every rule's rows.
-# IS NOT TRUE makes a missing value fail the check instead of slipping through.
+# Rows that are not usable trips. Checked in order: a row is counted under the first
+# rule it breaks, so raw rows = kept rows + every rule's rows. IS NOT TRUE makes a
+# missing value fail the check instead of slipping through.
 RULES: list[tuple[str, str]] = [
     ("Pickup outside the file's month", "(date_trunc('month', pickup) = file_month) IS NOT TRUE"),
-    ("Drop-off not after pickup", "(dropoff > pickup) IS NOT TRUE"),
-    ("Longer than 6 hours", "minutes > 360"),
-    ("Zero or negative distance", "(miles > 0) IS NOT TRUE"),
-    ("Average speed above 80 mph", "miles / (minutes / 60) > 80"),
-    ("Zero or negative fare (refunds, voids)", "(fare > 0) IS NOT TRUE"),
+    # Meter corrections: about 9 in 10 repeat an existing trip with the sign flipped.
+    # Payment type 0 (app-booked "flex fare") is exempt, see KNOWN_FARE.
+    ("Refund or correction entry", "raw_fare < 0 AND payment_type <> 0"),
+    ("Drop-off before pickup", "(dropoff >= pickup) IS NOT TRUE"),
+    ("Longer than 6 hours", "raw_minutes > 360"),
+    ("Zero or missing distance", "(miles > 0) IS NOT TRUE"),
+    ("Average speed above 80 mph", "raw_minutes > 0 AND miles / (raw_minutes / 60) > 80"),
 ]
+
+# Some real trips have one unusable field. Dropping them would undercount pickups
+# (and fake a jump in December 2025, when TLC's negative flex fares stop), so the trip
+# is kept and only the bad field is ignored in averages:
+# - flex-fare trips, about one in six of which carry a negative fare
+# - vendor 7, which reports every drop-off time as equal to the pickup time
+KNOWN_FARE = "CASE WHEN raw_fare > 0 AND raw_fare <= 1000 THEN raw_fare END"
+KNOWN_MINUTES = "CASE WHEN raw_minutes > 0 THEN raw_minutes END"
 
 
 def trips_sql(raw: Path) -> str:
@@ -37,9 +47,11 @@ def trips_sql(raw: Path) -> str:
         SELECT
             tpep_pickup_datetime  AS pickup,
             tpep_dropoff_datetime AS dropoff,
-            date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 AS minutes,
+            date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0
+                AS raw_minutes,
             trip_distance AS miles,
-            fare_amount   AS fare,
+            fare_amount   AS raw_fare,
+            payment_type,
             PULocationID  AS zone_id,
             strptime(
                 regexp_extract(filename, '(\\d{{4}}-\\d{{2}})\\.parquet$', 1) || '-01', '%Y-%m-%d'
@@ -47,6 +59,8 @@ def trips_sql(raw: Path) -> str:
         FROM read_parquet('{files}', filename = true, union_by_name = true)
     )
     SELECT *,
+        {KNOWN_FARE} AS fare,
+        {KNOWN_MINUTES} AS minutes,
         CASE
 {cases}
         END AS problem
@@ -74,8 +88,11 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
             hour(pickup)::TINYINT           AS hour,
             zone_id::SMALLINT               AS zone_id,
             count(*)::INTEGER               AS trips,
+            count(fare)::INTEGER            AS fare_trips,
             round(sum(fare), 2)             AS fare,
             round(sum(miles), 2)            AS miles,
+            count(minutes)::INTEGER         AS timed_trips,
+            round(sum(miles) FILTER (minutes IS NOT NULL), 2) AS timed_miles,
             round(sum(minutes), 1)          AS minutes
         FROM trips
         WHERE problem IS NULL

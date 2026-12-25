@@ -140,7 +140,7 @@ def by_month(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
     )
 
 
-def top_zones(con: duckdb.DuckDBPyConnection, filters: Filters, limit: int = 15) -> pd.DataFrame:
+def top_zones(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
     # `share` is of all selected trips, including the ones with no usable zone.
     return _run(
         con,
@@ -154,7 +154,7 @@ def top_zones(con: duckdb.DuckDBPyConnection, filters: Filters, limit: int = 15)
                trips / (SELECT sum(days) FROM calendar) AS trips_per_day, share
         FROM ranked
         WHERE zone IS NOT NULL AND zone_id NOT IN {NOT_A_ZONE}
-        ORDER BY trips DESC, zone LIMIT {int(limit)}
+        ORDER BY trips DESC, zone LIMIT 15
         """,
         filters,
     )

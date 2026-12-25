@@ -18,8 +18,8 @@ def database():
     return queries.connect(SUMMARY)
 
 
-def month_name(month: str, style: str = "%b %Y") -> str:
-    return dt.datetime.strptime(month, "%Y-%m").strftime(style)
+def month_name(month: str) -> str:
+    return dt.datetime.strptime(month, "%Y-%m").strftime("%b %Y")
 
 
 def table(df) -> None:

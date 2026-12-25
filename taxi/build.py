@@ -3,7 +3,6 @@
 DuckDB queries the Parquet files in place, so the trips are never loaded into Python.
 """
 
-import argparse
 import time
 from pathlib import Path
 
@@ -141,13 +140,8 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw", type=Path, default=RAW)
-    parser.add_argument("--out", type=Path, default=SUMMARY)
-    args = parser.parse_args()
-
     start = time.perf_counter()
-    report = build(args.raw, args.out)
+    report = build()
     total = sum(report.values())
     print(f"{total:,} raw rows cleaned and summarised in {time.perf_counter() - start:.1f}s")
     for outcome, trips in report.items():

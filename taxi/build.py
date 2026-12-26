@@ -86,7 +86,8 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
         con.execute(f"COPY ({query}) TO '{target}' (FORMAT parquet, COMPRESSION zstd)")
 
     # Trips and totals per month x weekday x hour x zone. Totals, not averages, so
-    # any filter can re-aggregate them correctly. isodow: 1 = Monday.
+    # any filter can re-aggregate them correctly. Whole dollars, miles and minutes
+    # keep the file small. isodow: 1 = Monday.
     write(
         "trips.parquet",
         """
@@ -97,14 +98,14 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
             zone_id::SMALLINT               AS zone_id,
             count(*)::INTEGER               AS trips,
             count(fare)::INTEGER            AS fare_trips,
-            round(sum(fare), 2)             AS fare,
+            round(sum(fare))::INTEGER       AS fare,
             count(miles)::INTEGER           AS measured_trips,
-            round(sum(miles), 2)            AS miles,
+            round(sum(miles))::INTEGER      AS miles,
             count(minutes)::INTEGER         AS timed_trips,
-            round(sum(minutes), 1)          AS minutes,
+            round(sum(minutes))::INTEGER    AS minutes,
             -- Speed needs both, so it gets its own totals.
-            round(sum(miles) FILTER (minutes IS NOT NULL), 2) AS speed_miles,
-            round(sum(minutes) FILTER (miles IS NOT NULL), 1) AS speed_minutes
+            round(sum(miles) FILTER (minutes IS NOT NULL))::INTEGER AS speed_miles,
+            round(sum(minutes) FILTER (miles IS NOT NULL))::INTEGER AS speed_minutes
         FROM trips
         WHERE problem IS NULL
         GROUP BY ALL

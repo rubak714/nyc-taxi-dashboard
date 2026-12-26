@@ -141,7 +141,7 @@ and the result was wrong.
 
 | What it looks like | What it really is | What happens here |
 |---|---|---|
-| 946,000 trips with 0 miles | real trips, [nearly all from 4 pm to 8 pm on working days](docs/experiments.md) | kept, only the distance is ignored |
+| 946,000 trips with 0 miles | real trips, [most of them from 4 pm to 8 pm on working days](docs/experiments.md) | kept, only the distance is ignored |
 | 2 million flex fares below zero | app-booked trips, [practically none has a paid twin](docs/experiments.md) | kept, only the fare is ignored |
 | Average fare rises in December | [the flex fare column is filled differently](docs/experiments.md) | the average uses metered trips only |
 | 529,000 trips that end when they begin | one vendor sends no drop-off time | kept, only the duration is ignored |

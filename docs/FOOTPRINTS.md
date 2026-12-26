@@ -27,7 +27,7 @@ Real mistakes of this project. Nothing here was staged.
 
 | Exhibit | What it looked like | What it really was | Found by |
 |---|---|---|---|
-| 🕳️ **The missing miles** | 1.3 million useless rows, removed as every guide recommends | most of them were real trips, nearly all in the evening rush | asking what the removed rows have in common |
+| 🕳️ **The missing miles** | 1.3 million useless rows, removed as every guide recommends | most of them were real trips, and most of those in the evening rush | asking what the removed rows have in common |
 | 📈 **The expensive December** | a new chart with a rise of 16% in one month | flex fares, whose column is filled differently since December | not believing a jump that no other chart showed |
 | 🧮 **The restless file** | the same data gave a different file after each build | decimal numbers were added up in a new order every time | following the own instructions on the page [Check it yourself](check-it-yourself.md) |
 | 📝 **The commit that promised too much** | a commit said "fixed" | the change to the code was missing | repeating the test after the commit |

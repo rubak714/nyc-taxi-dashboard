@@ -21,6 +21,14 @@ records the city published for 2025, and shows openly what is wrong with them.
 ⏱️ **In a hurry?** Look at the [results](#-results), at [what the data tried to hide](#-what-the-data-tried-to-hide)
 and at [the case of the missing miles](docs/FOOTPRINTS.md#%EF%B8%8F-the-case-of-the-missing-miles).
 
+| 🔎 Understand | 🛠️ Use | ✅ Check |
+|---|---|---|
+| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
+| [How it works](#-how-it-works) | [Look around](#%EF%B8%8F-look-around) | [What was cleaned out](#-what-was-cleaned-out) |
+| [Decisions](#-decisions-and-their-price) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [What the data tried to hide](#-what-the-data-tried-to-hide) |
+| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [The data](docs/DATA.md) | [Tests](#-tests) |
+| [Real work](#-what-it-has-to-do-with-real-work) | [Changelog](CHANGELOG.md) | [Limits](#-limits) |
+
 ## 🧭 The problem
 
 Counting trips is easy. The difficult part is to know which rows are trips:

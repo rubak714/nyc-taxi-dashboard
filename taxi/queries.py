@@ -28,9 +28,15 @@ class Filters:
 
 def connect(summary: Path = SUMMARY) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    for table in ("trips", "days", "cleaning", "zones"):
+    for table in ("trips", "daily", "cleaning", "zones"):
         path = (summary / f"{table}.parquet").as_posix()
         con.execute(f"CREATE TABLE {table} AS FROM read_parquet('{path}')")
+    con.execute(
+        """CREATE TABLE days AS
+           SELECT strftime(date, '%Y-%m') AS month, isodow(date) AS weekday,
+                  count(DISTINCT date) AS days
+           FROM daily GROUP BY ALL"""
+    )
     return con
 
 
@@ -138,6 +144,24 @@ def by_month(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
         GROUP BY n.month, n.days ORDER BY n.month
         """,
         filters,
+    )
+
+
+def by_date(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
+    return (
+        con.cursor()
+        .execute(
+            """
+            SELECT date, coalesce(sum(trips) FILTER ($borough IS NULL OR borough = $borough), 0)
+                       ::BIGINT AS trips
+            FROM daily
+            WHERE strftime(date, '%Y-%m') IN (SELECT unnest($months))
+              AND isodow(date) IN (SELECT unnest($weekdays))
+            GROUP BY date ORDER BY date
+            """,
+            filters.params(),
+        )
+        .df()
     )
 
 

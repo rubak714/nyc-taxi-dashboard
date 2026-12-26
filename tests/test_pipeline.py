@@ -153,6 +153,13 @@ def test_months_compare_per_day(built):
     assert months.loc[FEB, "trips_per_day"] == 1.0
 
 
+def test_every_date_with_trips_is_listed_even_for_a_quiet_borough(built):
+    _, con = built
+    dates = queries.by_date(con, Filters((JAN,), borough="Queens"))
+    assert dates["date"].dt.day.tolist() == [6, 11, 13]
+    assert dates["trips"].tolist() == [0, 1, 1]
+
+
 @pytest.mark.skipif(
     not Path("data/summary/trips.parquet").exists(), reason="summary data not built"
 )

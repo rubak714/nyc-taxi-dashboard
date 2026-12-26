@@ -85,6 +85,15 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
         target = (out / name).as_posix()
         con.execute(f"COPY ({query}) TO '{target}' (FORMAT parquet, COMPRESSION zstd)")
 
+    zones = (raw / "taxi_zone_lookup.csv").as_posix()
+    write(
+        "zones.parquet",
+        f"""
+        SELECT LocationID::SMALLINT AS zone_id, Borough AS borough, Zone AS zone
+        FROM read_csv('{zones}', header = true, nullstr = '')
+        ORDER BY zone_id
+        """,
+    )
     # Trips and totals per month x weekday x hour x zone. Totals, not averages, so
     # any filter can re-aggregate them correctly. Whole dollars, miles and minutes
     # keep the file small. isodow: 1 = Monday.
@@ -112,14 +121,13 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
         ORDER BY month, zone_id, weekday, hour
         """,
     )
-    # How many Mondays, Tuesdays... each month has. Needed for trips *per day*.
+    # Trips per date and borough: shows holidays, and says how many Mondays,
+    # Tuesdays... each month has, which is needed for trips *per day*.
     write(
-        "days.parquet",
-        """
-        SELECT strftime(file_month, '%Y-%m') AS month,
-               isodow(pickup)::TINYINT AS weekday,
-               count(DISTINCT pickup::DATE)::TINYINT AS days
-        FROM trips
+        "daily.parquet",
+        f"""
+        SELECT pickup::DATE AS date, borough, count(*)::INTEGER AS trips
+        FROM trips LEFT JOIN '{(out / "zones.parquet").as_posix()}' USING (zone_id)
         WHERE problem IS NULL
         GROUP BY ALL
         ORDER BY ALL
@@ -134,15 +142,6 @@ def build(raw: Path = RAW, out: Path = SUMMARY) -> dict[str, int]:
         FROM trips
         GROUP BY ALL
         ORDER BY ALL
-        """,
-    )
-    zones = (raw / "taxi_zone_lookup.csv").as_posix()
-    write(
-        "zones.parquet",
-        f"""
-        SELECT LocationID::SMALLINT AS zone_id, Borough AS borough, Zone AS zone
-        FROM read_csv('{zones}', header = true, nullstr = '')
-        ORDER BY zone_id
         """,
     )
     report = con.execute(

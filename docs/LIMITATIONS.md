@@ -16,7 +16,8 @@
   trips inside one zone are removed with the broken ones.
 - The numbers were not compared with the official monthly reports of the taxi commission. Its website
   did not allow the automatic download.
-- The clock change in spring and autumn is not corrected. It affects a few hundred trips at night.
+- The clock change in spring and autumn is not corrected. On 2 November, 1,431 trips seem to end
+  before they begin, because the hour from 1 am to 2 am happens twice. They are removed.
 
 ## What the page cannot do
 

@@ -8,8 +8,8 @@
 | `taxi_zone_lookup.csv` | the same page, names of the 265 zones |
 | `taxi_zones.zip` | the same page, outlines of the zones |
 
-The taxi commission publishes what the taxi companies send. It says itself that it does not guarantee
-that the data is correct.
+The records come from the technology companies whose devices run in the taxis. The taxi commission
+publishes them two months later and "makes no representations as to the accuracy of these data".
 
 ## Columns used from the raw files
 

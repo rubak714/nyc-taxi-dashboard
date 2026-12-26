@@ -98,6 +98,9 @@ left, right = st.columns(2, gap="large")
 with left:
     st.subheader("Pickups by weekday")
     st.altair_chart(charts.weekday_bars(grid), width="stretch")
+with right:
+    st.subheader("How fast the taxis move")
+    st.altair_chart(charts.speed_line(hours), width="stretch")
 
 zones = queries.by_zone(con, filters)
 left, right = st.columns(2, gap="large")

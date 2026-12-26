@@ -9,6 +9,7 @@ import pandas as pd
 from taxi.queries import WEEKDAYS
 
 BLUE = "#257de0"  # trips
+GREEN = "#00b894"  # speed
 ORANGE = "#f47230"  # places, and the weekend
 RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
 WARM_RAMP = ["#fdebdf", "#f9b48d", "#f47230", "#b94a12", "#7a2d06"]
@@ -72,6 +73,32 @@ def hour_bars(df: pd.DataFrame) -> alt.Chart:
         .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
     )
     return _style((bars + peak).properties(height=300))
+
+
+def speed_line(df: pd.DataFrame) -> alt.Chart:
+    df = df.dropna(subset="mph").assign(clock=df["hour"].map(clock))
+    base = alt.Chart(df).encode(
+        x=alt.X(
+            "hour:O",
+            title=None,
+            axis=alt.Axis(labelExpr=HOUR_LABEL, labelAngle=0, values=list(range(0, 24, 3))),
+        ),
+        y=alt.Y("mph:Q", title="Miles per hour", axis=alt.Axis(tickCount=5)),
+        tooltip=[
+            alt.Tooltip("clock:N", title="Pickup hour"),
+            alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
+        ],
+    )
+    area = base.mark_area(color=GREEN, opacity=0.1)
+    line = base.mark_line(color=GREEN, strokeWidth=2, strokeJoin="round", strokeCap="round")
+    dots = base.mark_circle(color=GREEN, size=70, stroke="white", strokeWidth=2, opacity=1)
+    ends = df.loc[[df["mph"].idxmin(), df["mph"].idxmax()]]
+    labels = (
+        base.properties(data=ends)
+        .mark_text(dy=-14, color=INK, fontSize=12)
+        .encode(text=alt.Text("mph:Q", format=".1f"))
+    )
+    return _style((area + line + dots + labels).properties(height=300))
 
 
 def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:

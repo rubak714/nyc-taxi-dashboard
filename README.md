@@ -126,8 +126,21 @@ Each row is counted once, under the first rule it breaks:
 | Pickup outside the file's month | 214 | 0.00% |
 <!-- cleaning:end -->
 
-Some trips are real but have one broken column. They stay, and only the broken column is ignored.
-Why, and how that was checked: [experiments](docs/experiments.md)
+## 🐞 What the data tried to hide
+
+Some rows are real trips with one broken column. The first version of this project deleted many of them,
+and the result was wrong.
+
+| What it looks like | What it really is | What happens here |
+|---|---|---|
+| 946,000 trips with 0 miles | real trips, [nearly all from 4 pm to 8 pm on working days](docs/experiments.md) | kept, only the distance is ignored |
+| 2 million flex fares below zero | app-booked trips, [practically none has a paid twin](docs/experiments.md) | kept, only the fare is ignored |
+| Average fare rises in December | [the flex fare column is filled differently](docs/experiments.md) | the average uses metered trips only |
+| 529,000 trips that end when they begin | one vendor sends no drop-off time | kept, only the duration is ignored |
+| A fare of $863,372 | a mistake | fares above $1,000 are ignored |
+
+The usual one-line filter would have lost 7% of all trips, and 12% in the evening rush. December would
+have looked 7.6% busier than November, although it was 0.4% quieter.
 
 ## 🚧 What it cannot tell you
 

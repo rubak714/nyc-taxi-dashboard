@@ -37,9 +37,15 @@ RULES: list[tuple[str, str]] = [
 #   changes its meaning and the average jumps from $16 to $28. No flex fare is averaged.
 # - about 946,000 trips, mostly flex fare, with a duration and two zones but no distance
 # - vendor 7, which reports every drop-off time as equal to the pickup time
-KNOWN_FARE = "CASE WHEN raw_fare > 0 AND raw_fare <= 1000 AND payment_type <> 0 THEN raw_fare END"
-KNOWN_MILES = "CASE WHEN raw_miles > 0 THEN raw_miles END"
-KNOWN_MINUTES = "CASE WHEN raw_minutes > 0 THEN raw_minutes END"
+#
+# DECIMAL, because the sum of many floating point numbers depends on their order, and
+# DuckDB adds them up on several cores in a new order every time.
+KNOWN_FARE = (
+    "CASE WHEN raw_fare > 0 AND raw_fare <= 1000 AND payment_type <> 0 "
+    "THEN raw_fare::DECIMAL(12, 2) END"
+)
+KNOWN_MILES = "CASE WHEN raw_miles > 0 THEN raw_miles::DECIMAL(12, 2) END"
+KNOWN_MINUTES = "CASE WHEN raw_minutes > 0 THEN raw_minutes::DECIMAL(12, 4) END"
 
 
 def trips_sql(raw: Path) -> str:

@@ -76,6 +76,22 @@ python -m taxi.build
 The build summarises whatever months are in `data/raw`. Something does not work?
 [Troubleshooting](docs/TROUBLESHOOTING.md)
 
+## 🗺️ Look around
+
+Filter by month, weekday and pickup borough. All charts follow, and the numbers behind them are one
+click away under "View as table".
+
+![Map of the pickup zones next to a ranking of the 15 busiest zones](docs/screenshots/places.png)
+
+![Trips and fares for each month, and the trips of every single day](docs/screenshots/year.png)
+
+<details>
+<summary>🌉 The same page for weekends in Brooklyn, where the busiest hour is midnight</summary>
+
+![The dashboard with only Saturday, Sunday and Brooklyn selected](docs/screenshots/brooklyn-weekend.png)
+
+</details>
+
 ## 📊 What the 2025 data shows
 
 <!-- findings:start -->

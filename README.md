@@ -1,8 +1,16 @@
 # 🚕 NYC Taxi Dashboard
 
-### When and where do New York's yellow taxis get busy?
+**When and where do New York's yellow taxis get busy?** This dashboard answers it with all 48.7 million
+records the city published for 2025, and shows openly what is wrong with them.
 
 [![CI](https://github.com/rubak714/nyc-taxi-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/nyc-taxi-dashboard/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFC72C?logo=duckdb&logoColor=black)
+![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![Altair](https://img.shields.io/badge/Altair-charts-6A4CE2)
+![Parquet](https://img.shields.io/badge/Parquet-48.7M%20rows-257DE0)
+![Real open data](https://img.shields.io/badge/data-real%2C%20open-0F766E)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
 ## 👋 Hi, I am Rubaiya
 

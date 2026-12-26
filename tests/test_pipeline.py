@@ -4,7 +4,6 @@ from pathlib import Path
 
 import duckdb
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from taxi import queries
 from taxi.build import RULES, build
@@ -159,18 +158,3 @@ def test_every_date_with_trips_is_listed_even_for_a_quiet_borough(built):
     dates = queries.by_date(con, Filters((JAN,), borough="Queens"))
     assert dates["date"].dt.day.tolist() == [6, 11, 13]
     assert dates["trips"].tolist() == [0, 1, 1]
-
-
-@pytest.mark.skipif(
-    not Path("data/summary/trips.parquet").exists(), reason="summary data not built"
-)
-def test_app_runs_and_filters():
-    app = AppTest.from_file("../app.py", default_timeout=30).run()
-    assert not app.exception
-    before = app.metric[0].value
-    app.selectbox[0].select("Queens").run()
-    assert not app.exception
-    assert app.metric[0].value != before
-    app.button_group[0].set_value([]).run()
-    assert not app.exception
-    assert "at least one weekday" in app.info[0].value

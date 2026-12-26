@@ -13,6 +13,21 @@ SUMMARY = Path(__file__).parent / "data" / "summary"
 st.set_page_config(page_title="NYC Taxi Dashboard", page_icon="🚕", layout="wide")
 
 
+TILE_COLORS = [charts.BLUE, charts.BLUE, charts.BLUE, charts.VIOLET, charts.ORANGE, charts.GREEN]
+# White cards on a light page, and a coloured edge on each headline number.
+st.html(
+    "<style>"
+    ".stApp {background: #f6f7f9}"
+    "[data-testid='stVerticalBlock'][class*='st-key-card'] {background: white}"
+    + "".join(
+        f".st-key-tile{i} {{background: white; border-radius: 8px; padding: 12px 16px;"
+        f" border-top: 4px solid {color}}}"
+        for i, color in enumerate(TILE_COLORS)
+    )
+    + "</style>"
+)
+
+
 @st.cache_resource
 def database():
     return queries.connect(SUMMARY)
@@ -75,7 +90,7 @@ if not totals["trips"]:
 hours = queries.by_hour(con, filters)
 peak = int(hours.loc[hours["trips"].idxmax(), "hour"])
 
-tiles = st.columns(6)
+tiles = [column.container(key=f"tile{i}") for i, column in enumerate(st.columns(6))]
 tiles[0].metric(
     "Trips",
     f"{totals['trips'] / 1e6:.1f}M" if totals["trips"] >= 1e6 else f"{int(totals['trips']):,}",
@@ -91,30 +106,30 @@ tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_min
 tiles[5].metric("Average speed", f"{totals['mph']:.1f} mph")
 
 left, right = st.columns(2)
-with left.container(border=True, height="stretch"):
+with left.container(border=True, key="card1", height="stretch"):
     section("schedule", "blue", "Pickups by hour")
     st.altair_chart(charts.hour_bars(hours), width="stretch")
     table(hours)
-with right.container(border=True, height="stretch"):
+with right.container(border=True, key="card2", height="stretch"):
     section("calendar_view_month", "blue", "Pickups by weekday and hour")
     grid = queries.by_weekday_hour(con, filters)
     st.altair_chart(charts.weekday_heatmap(grid), width="stretch")
     table(grid.assign(weekday=grid["weekday"].map(lambda d: WEEKDAYS[d - 1])))
 
 left, right = st.columns(2)
-with left.container(border=True, height="stretch"):
+with left.container(border=True, key="card3", height="stretch"):
     section("calendar_today", "blue", "Pickups by weekday")
     st.altair_chart(charts.weekday_bars(grid), width="stretch")
-with right.container(border=True, height="stretch"):
+with right.container(border=True, key="card4", height="stretch"):
     section("speed", "green", "How fast the taxis move")
     st.altair_chart(charts.speed_line(hours), width="stretch")
 
 zones = queries.by_zone(con, filters)
 left, right = st.columns(2)
-with left.container(border=True, height="stretch"):
+with left.container(border=True, key="card5", height="stretch"):
     section("map", "orange", "Where trips begin")
     st.altair_chart(charts.zone_map(zones, SUMMARY / "zones.geojson"), width="stretch")
-with right.container(border=True, height="stretch"):
+with right.container(border=True, key="card6", height="stretch"):
     section("location_on", "orange", "Busiest pickup zones")
     st.caption("Average trips per day")
     st.altair_chart(charts.zone_bars(zones.head(15)), width="stretch")
@@ -123,7 +138,7 @@ with right.container(border=True, height="stretch"):
 by_month = queries.by_month(con, filters)
 if len(by_month) > 1:
     left, right = st.columns(2)
-    with left.container(border=True, height="stretch"):
+    with left.container(border=True, key="card7", height="stretch"):
         section("show_chart", "blue", "Trips month by month")
         st.caption("Per day, so short and long months compare fairly")
         st.altair_chart(
@@ -131,7 +146,7 @@ if len(by_month) > 1:
             width="stretch",
         )
         table(by_month)
-    with right.container(border=True, height="stretch"):
+    with right.container(border=True, key="card8", height="stretch"):
         section("payments", "violet", "Average metered fare month by month")
         st.caption("Before tips, tolls and surcharges, without app-booked flex fares")
         st.altair_chart(
@@ -139,13 +154,13 @@ if len(by_month) > 1:
             width="stretch",
         )
 
-with st.container(border=True):
+with st.container(border=True, key="card9"):
     section("event", "blue", "Every day")
     dates = queries.by_date(con, filters)
     st.altair_chart(charts.date_line(dates), width="stretch")
     table(dates)
 
-with st.container(border=True):
+with st.container(border=True, key="card10"):
     section("cleaning_services", "red", "What was cleaned out")
     report = queries.cleaning_report(con, filters.months)
     raw_rows = int(report["trips"].sum())

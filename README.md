@@ -164,6 +164,15 @@ The path to this dashboard, with its wrong turns. The [whole page](docs/FOOTPRIN
 
 All of them, with the alternatives: [technical decisions](docs/TECHNICAL_DECISIONS.md)
 
+## 🏭 What it has to do with real work
+
+| In this project | In a company |
+|---|---|
+| Six rules, and a count for each | a data quality report |
+| Raw files, clean step, small summary, page | a data pipeline with a report at its end |
+| A test that compares the README with the data | numbers in a presentation that are still true next month |
+| Asking what the removed rows have in common | finding a broken source system |
+
 ## 🚧 What it cannot tell you
 
 - Yellow taxis only. Uber, Lyft and green cabs are not included.

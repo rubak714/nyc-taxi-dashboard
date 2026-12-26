@@ -113,16 +113,26 @@ with right:
     st.altair_chart(charts.zone_bars(zones.head(15)), width="stretch")
     table(zones)
 
-left, right = st.columns(2, gap="large")
-with left:
-    st.subheader("Month by month")
-    by_month = queries.by_month(con, filters)
-    if len(by_month) > 1:
+by_month = queries.by_month(con, filters)
+if len(by_month) > 1:
+    left, right = st.columns(2, gap="large")
+    with left:
+        st.subheader("Trips month by month")
         st.caption("Per day, so short and long months compare fairly")
-        st.altair_chart(charts.month_line(by_month), width="stretch")
-    else:
-        st.caption("Widen the month range to compare months.")
-    table(by_month)
+        st.altair_chart(
+            charts.month_line(by_month, "trips_per_day", "Trips per day", charts.BLUE, ",.0f"),
+            width="stretch",
+        )
+        table(by_month)
+    with right:
+        st.subheader("Average fare month by month")
+        st.caption("Before tips, tolls and surcharges")
+        st.altair_chart(
+            charts.month_line(by_month, "avg_fare", "Dollars", charts.VIOLET, "$.2f"),
+            width="stretch",
+        )
+
+left, right = st.columns(2, gap="large")
 with right:
     st.subheader("What was cleaned out")
     report = queries.cleaning_report(con, filters.months)

@@ -10,6 +10,7 @@ from taxi.queries import WEEKDAYS
 
 BLUE = "#257de0"  # trips
 GREEN = "#00b894"  # speed
+VIOLET = "#6a4ce2"  # money
 ORANGE = "#f47230"  # places, and the weekend
 RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
 WARM_RAMP = ["#fdebdf", "#f9b48d", "#f47230", "#b94a12", "#7a2d06"]
@@ -155,8 +156,10 @@ def weekday_bars(df: pd.DataFrame) -> alt.Chart:
     return _style((bars + labels).properties(height=300))
 
 
-def month_line(df: pd.DataFrame) -> alt.Chart:
-    df = df.assign(date=pd.to_datetime(df["month"] + "-01"))
+def month_line(
+    df: pd.DataFrame, column: str, title: str, color: str, label_format: str
+) -> alt.Chart:
+    df = df.dropna(subset=column).assign(date=pd.to_datetime(df["month"] + "-01"))
     base = alt.Chart(df).encode(
         x=alt.X(
             "yearmonth(date):T",
@@ -164,12 +167,7 @@ def month_line(df: pd.DataFrame) -> alt.Chart:
             scale=alt.Scale(padding=32),  # room for a label on the first or last month
             axis=alt.Axis(format="%b", tickCount="month", grid=False, labelAngle=0),
         ),
-        y=alt.Y(
-            "trips_per_day:Q",
-            title="Trips per day",
-            scale=alt.Scale(zero=True),
-            axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5),
-        ),
+        y=alt.Y(f"{column}:Q", title=title, axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5)),
         tooltip=[
             alt.Tooltip("yearmonth(date):T", title="Month", format="%B %Y"),
             PER_DAY,
@@ -178,19 +176,18 @@ def month_line(df: pd.DataFrame) -> alt.Chart:
             alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
         ],
     )
-    line = base.mark_line(color=BLUE, strokeWidth=2, strokeJoin="round", strokeCap="round")
-    dots = base.mark_circle(color=BLUE, size=90, stroke="white", strokeWidth=2, opacity=1)
-    # Label only the busiest month (above its dot) and the quietest (below).
-    busiest, quietest = df["trips_per_day"].idxmax(), df["trips_per_day"].idxmin()
+    line = base.mark_line(color=color, strokeWidth=2, strokeJoin="round", strokeCap="round")
+    dots = base.mark_circle(color=color, size=90, stroke="white", strokeWidth=2, opacity=1)
 
     def label(row: int, dy: int) -> alt.Chart:
         return (
             base.properties(data=df.loc[[row]])
             .mark_text(dy=dy, color=INK, fontSize=12)
-            .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
+            .encode(text=alt.Text(f"{column}:Q", format=label_format))
         )
 
-    labels = label(busiest, -14) + label(quietest, 18)
+    # Label only the highest month (above its dot) and the lowest (below).
+    labels = label(df[column].idxmax(), -14) + label(df[column].idxmin(), 18)
     return _style((line + dots + labels).properties(height=300))
 
 

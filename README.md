@@ -34,6 +34,21 @@ count everything that is removed.
 
 **Not a goal:** predicting demand, or describing all traffic in New York.
 
+## 🧩 How it works
+
+![Block diagram: raw trips are cleaned with DuckDB, summarised, queried and shown with Streamlit. Six questions decide whether a row is a trip, and three broken columns are ignored without losing the trip](docs/diagrams/how-it-works.svg)
+
+| Part | Job |
+|---|---|
+| `taxi/download.py` | loads the monthly files and the zone names |
+| `taxi/build.py` | asks every row six questions and writes totals, in about 5 seconds |
+| `taxi/queries.py` | one SQL function for each chart, all with the same filters |
+| `taxi/charts.py` | the charts, one colour for each subject |
+| `app.py` | the page |
+
+The life of a row and what happens after a click: [architecture](docs/ARCHITECTURE.md). Every file and
+column: [the data](docs/DATA.md)
+
 ## 📊 What the 2025 data shows
 
 <!-- findings:start -->
@@ -73,21 +88,6 @@ python -m taxi.build
 ```
 
 The build summarises whatever months are in `data/raw`.
-
-## 🗺️ How it works
-
-```
-TLC Parquet files ──> taxi/build.py ──> data/summary/*.parquet ──> app.py
-   48.7M rows         DuckDB: clean,       6 MB, committed         Streamlit
-                      then aggregate
-```
-
-`build.py` stores totals per month, weekday, hour and zone. It stores totals rather than averages
-so that any filter combination can be re-aggregated correctly. On a 4-core machine the
-build takes about 5 seconds.
-
-Charts show trips **per day**, so a 28-day February compares fairly with a 31-day month, and
-choosing one weekday divides by the number of those weekdays only.
 
 ## 🧹 What was cleaned out
 

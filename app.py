@@ -102,7 +102,9 @@ tiles[3].metric(
     f"${totals['avg_fare']:.2f}",
     help="Before tips, tolls and surcharges. App-booked flex fares are left out.",
 )
-tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_minutes']:.0f} min")
+tiles[4].metric(
+    f"Average trip, {totals['avg_minutes']:.0f} min", f"{totals['avg_miles']:.1f} miles"
+)
 tiles[5].metric("Average speed", f"{totals['mph']:.1f} mph")
 
 left, right = st.columns(2)

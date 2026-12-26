@@ -263,7 +263,9 @@ def zone_map(df: pd.DataFrame, shapes: Path) -> alt.Chart:
                 "properties.trips_per_day:Q",
                 title="Trips per day",
                 scale=alt.Scale(type="sqrt", range=WARM_RAMP, domainMin=0),
-                legend=alt.Legend(orient="bottom", labelExpr=COUNT_LABEL, gradientLength=220),
+                legend=alt.Legend(
+                    orient="bottom", labelExpr=COUNT_LABEL, tickCount=3, gradientLength=220
+                ),
             ),
             tooltip=[
                 alt.Tooltip("properties.zone:N", title="Zone"),

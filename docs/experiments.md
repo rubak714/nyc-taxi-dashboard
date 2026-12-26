@@ -77,3 +77,23 @@ values disappear. It looks as if the column is filled differently from December 
 metered trips only.
 
 `python -m experiments.flex_fares`
+
+## 4. Do the limits of 6 hours and 80 mph matter?
+
+<!-- limits:start -->
+| Remove trips that are | Rows | Share of trips with a fare and a distance |
+|---|---:|---:|
+| longer than 2 hours | 37,712 | 0.084% |
+| longer than 3 hours | 17,316 | 0.039% |
+| **longer than 6 hours** (used) | 14,163 | 0.032% |
+| longer than 12 hours | 11,892 | 0.027% |
+| faster than 50 mph | 27,272 | 0.061% |
+| faster than 60 mph | 15,733 | 0.035% |
+| **faster than 80 mph** (used) | 12,746 | 0.029% |
+| faster than 100 mph | 11,343 | 0.025% |
+<!-- limits:end -->
+
+**Answer:** hardly. Each limit removes about 3 trips in 10,000, and moving it changes less than one trip
+in a thousand. They only stop broken clocks from spoiling the averages.
+
+`python -m experiments.limits`

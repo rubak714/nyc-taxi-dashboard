@@ -118,3 +118,18 @@ Trips per day from November to December: **-0.4%** with the rules used here, **+
 December would look like growth.
 
 `python -m experiments.naive_filter`
+
+## 6. Why not ask the raw data every time?
+
+<!-- speed:start -->
+| Pickups by hour, from | Size | Time for one chart |
+|---|---:|---:|
+| Raw trips | 830 MB | 1156 ms |
+| Summary files | 6 MB | 23 ms |
+<!-- speed:end -->
+
+**Answer:** the raw files are fast enough for one question. The page asks about ten after every
+click, and nobody wants to download the raw files first. Times are the middle of five runs on a
+4-core machine.
+
+`python -m experiments.speed`

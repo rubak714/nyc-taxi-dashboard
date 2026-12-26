@@ -147,15 +147,22 @@ have looked 7.6% busier than November, although it was 0.4% quieter.
 - Yellow taxis only. Uber, Lyft and green cabs are not included.
 - Trips with an unknown zone, or one outside the city, count in totals but are not ranked.
 
-## ✅ Tests
+## 🧪 Tests
+
+| Level | What it checks |
+|---|---|
+| Cleaning | a few invented trips with answers worked out by hand, one for each rule |
+| Summary | no trip is lost between the files, and no day of the year is missing |
+| Page | the dashboard opens, and the filters change the numbers |
+| Documents | the numbers in this README match the data, and the links work |
 
 ```bash
 pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests run the real pipeline on a few invented trips with answers worked out by hand, and
-open the dashboard to check its filters.
+GitHub runs them on every push. The [experiments](docs/experiments.md) need the raw files, so they run
+only on request. Eight steps to check this project yourself: [check it yourself](docs/check-it-yourself.md)
 
 ## 🛠️ How this was built (honestly)
 

@@ -57,3 +57,23 @@ prove it. With the lost trips the ratio to card trips changes smoothly. Without 
 and jumps back at 8 pm, which no city does.
 
 `python -m experiments.missing_distance`
+
+## 3. Did taxis get more expensive in December?
+
+**Tempting answer:** yes, the average over all trips jumps.
+
+<!-- flex-fares:start -->
+| Month | Flex: average fare | Flex: negative fares | Flex: average miles | Card: average fare |
+|---|---:|---:|---:|---:|
+| 2025-08 | $14.53 | 20.5% | 4.2 | $20.32 |
+| 2025-09 | $17.64 | 16.0% | 4.0 | $20.55 |
+| 2025-10 | $13.12 | 25.0% | 4.0 | $20.48 |
+| 2025-11 | $9.35 | 33.9% | 4.0 | $20.16 |
+| 2025-12 | $27.36 | 0.0% | 3.7 | $20.66 |
+<!-- flex-fares:end -->
+
+**Answer:** no. Only the flex fares jump, although their trips are not longer, and their negative
+values disappear. It looks as if the column is filled differently from December on. So the average fare on the dashboard uses
+metered trips only.
+
+`python -m experiments.flex_fares`

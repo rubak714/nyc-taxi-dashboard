@@ -26,3 +26,17 @@ def test_no_weekday_gives_a_hint_instead_of_an_error(page):
     page.button_group[0].set_value([]).run()
     assert not page.exception
     assert "at least one weekday" in page.info[0].value
+
+
+def test_a_single_month_has_no_month_comparison(page):
+    page.select_slider[0].set_range("2025-03", "2025-03").run()
+    assert not page.exception
+    assert not any("month by month" in title.value for title in page.subheader)
+
+
+@pytest.mark.parametrize("borough", ["Staten Island", "EWR"])
+def test_a_quiet_borough_on_one_weekday_still_works(page, borough):
+    page.selectbox[0].select(borough)
+    page.button_group[0].set_value([2])
+    page.select_slider[0].set_range("2025-01", "2025-01").run()
+    assert not page.exception

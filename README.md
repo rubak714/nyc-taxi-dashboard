@@ -21,6 +21,19 @@ records the city published for 2025, and shows openly what is wrong with them.
 ⏱️ **In a hurry?** Look at the [results](#-results), at [what the data tried to hide](#-what-the-data-tried-to-hide)
 and at [the case of the missing miles](docs/FOOTPRINTS.md#%EF%B8%8F-the-case-of-the-missing-miles).
 
+## 🧭 The problem
+
+Counting trips is easy. The difficult part is to know which rows are trips:
+
+- A **refund** looks like a trip with a negative fare. But most negative fares are no refunds.
+- A trip with **zero miles** looks like a mistake. But most of these taxis drove for a quarter of an hour.
+- An **average fare** that jumps looks like news. But only the meaning of a column had changed.
+
+**Goals:** show the busy hours, days and places of a whole year, remove only what is really broken, and
+count everything that is removed.
+
+**Not a goal:** predicting demand, or describing all traffic in New York.
+
 ## 📊 What the 2025 data shows
 
 <!-- findings:start -->

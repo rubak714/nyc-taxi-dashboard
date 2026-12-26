@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How the NYC Taxi Dashboard works</title><desc id="d">Twelve raw files from the city go through one cleaning step in DuckDB, become four small summary files, and are drawn by Streamlit. Below: the six questions every row has to answer, and the three fields that are ignored when they are broken.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1200" height="620" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="30" y="34" width="200" height="190" rx="14" fill="#B45309"/>
+<text x="130" y="78" font-size="32" fill="#fff" font-weight="400" text-anchor="middle">🚕</text>
+<text x="130" y="114" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">Raw trips</text>
+<text x="130" y="143" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">12 Parquet files</text>
+<text x="130" y="170" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">48.7 million rows</text>
+<text x="130" y="193" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">830 MB</text>
+<path d="M234 129H256" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+<rect x="262" y="34" width="200" height="190" rx="14" fill="#6D28D9"/>
+<text x="362" y="78" font-size="32" fill="#fff" font-weight="400" text-anchor="middle">🧹</text>
+<text x="362" y="114" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">Clean</text>
+<text x="362" y="143" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">taxi/build.py</text>
+<text x="362" y="170" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">DuckDB and SQL</text>
+<text x="362" y="193" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">about 5 seconds</text>
+<path d="M466 129H488" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+<rect x="494" y="34" width="200" height="190" rx="14" fill="#1D4ED8"/>
+<text x="594" y="78" font-size="32" fill="#fff" font-weight="400" text-anchor="middle">📦</text>
+<text x="594" y="114" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">Summary</text>
+<text x="594" y="143" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">data/summary</text>
+<text x="594" y="170" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">47.5 million trips</text>
+<text x="594" y="193" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">6 MB, in the repo</text>
+<path d="M698 129H720" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+<rect x="726" y="34" width="200" height="190" rx="14" fill="#0F766E"/>
+<text x="826" y="78" font-size="32" fill="#fff" font-weight="400" text-anchor="middle">🔎</text>
+<text x="826" y="114" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">Ask</text>
+<text x="826" y="143" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">taxi/queries.py</text>
+<text x="826" y="170" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">one function</text>
+<text x="826" y="193" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">for every chart</text>
+<path d="M930 129H952" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+<rect x="958" y="34" width="200" height="190" rx="14" fill="#BE185D"/>
+<text x="1058" y="78" font-size="32" fill="#fff" font-weight="400" text-anchor="middle">📊</text>
+<text x="1058" y="114" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">Show</text>
+<text x="1058" y="143" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">app.py</text>
+<text x="1058" y="170" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">Streamlit and Altair</text>
+<text x="1058" y="193" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">9 charts, 3 filters</text>
+<path d="M362 224V262" stroke="#6D28D9" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+<rect x="30" y="262" width="760" height="328" rx="16" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="410" y="292" font-size="16" fill="#6D28D9" font-weight="700" text-anchor="middle">SIX QUESTIONS FOR EVERY ROW</text>
+<text x="410" y="313" font-size="13" fill="#475569" font-weight="400" text-anchor="middle">the first wrong answer removes the row, so nothing is counted twice</text>
+<rect x="50" y="332" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="165" y="369" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">📅</text>
+<text x="165" y="398" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">Right month?</text>
+<text x="165" y="422" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">214 removed</text>
+<rect x="294" y="332" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="409" y="369" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">↩️</text>
+<text x="409" y="398" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">A real trip, no refund?</text>
+<text x="409" y="422" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">801,529 removed</text>
+<rect x="538" y="332" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="653" y="369" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">⏪</text>
+<text x="653" y="398" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">Ends after it began?</text>
+<text x="653" y="422" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">2,224 removed</text>
+<rect x="50" y="456" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="165" y="493" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">⏰</text>
+<text x="165" y="522" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">At most 6 hours?</text>
+<text x="165" y="546" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">14,844 removed</text>
+<rect x="294" y="456" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="409" y="493" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">📏</text>
+<text x="409" y="522" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">Any sign of driving?</text>
+<text x="409" y="546" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">401,540 removed</text>
+<rect x="538" y="456" width="230" height="110" rx="12" fill="#fff" stroke="#C4B5FD" stroke-width="1.5"/>
+<text x="653" y="493" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">🏎️</text>
+<text x="653" y="522" font-size="15" fill="#1E293B" font-weight="700" text-anchor="middle">At most 80 mph?</text>
+<text x="653" y="546" font-size="13" fill="#6D28D9" font-weight="600" text-anchor="middle">13,466 removed</text>
+<rect x="810" y="262" width="360" height="328" rx="16" fill="#ECFDF5" stroke="#0F766E" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="990" y="292" font-size="16" fill="#0F766E" font-weight="700" text-anchor="middle">KEEP THE TRIP, IGNORE THE FIELD</text>
+<text x="990" y="313" font-size="13" fill="#475569" font-weight="400" text-anchor="middle">real trips with one broken column</text>
+<rect x="830" y="332" width="320" height="70" rx="12" fill="#fff" stroke="#5EEAD4" stroke-width="1.5"/>
+<text x="862" y="376" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">💵</text>
+<text x="892" y="363" font-size="15" fill="#1E293B" font-weight="700" text-anchor="start">Unreliable fare</text>
+<text x="892" y="385" font-size="13" fill="#0F766E" font-weight="600" text-anchor="start">11.6 million trips</text>
+<rect x="830" y="414" width="320" height="70" rx="12" fill="#fff" stroke="#5EEAD4" stroke-width="1.5"/>
+<text x="862" y="458" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">📏</text>
+<text x="892" y="445" font-size="15" fill="#1E293B" font-weight="700" text-anchor="start">Lost distance</text>
+<text x="892" y="467" font-size="13" fill="#0F766E" font-weight="600" text-anchor="start">0.9 million trips</text>
+<rect x="830" y="496" width="320" height="70" rx="12" fill="#fff" stroke="#5EEAD4" stroke-width="1.5"/>
+<text x="862" y="540" font-size="24" fill="#fff" font-weight="400" text-anchor="middle">⏱️</text>
+<text x="892" y="527" font-size="15" fill="#1E293B" font-weight="700" text-anchor="start">No drop-off time</text>
+<text x="892" y="549" font-size="13" fill="#0F766E" font-weight="600" text-anchor="start">0.5 million trips</text>
+</svg>

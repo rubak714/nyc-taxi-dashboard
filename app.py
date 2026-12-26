@@ -132,8 +132,12 @@ if len(by_month) > 1:
             width="stretch",
         )
 
-left, right = st.columns(2, gap="large")
-with right:
+st.subheader("Every day")
+dates = queries.by_date(con, filters)
+st.altair_chart(charts.date_line(dates), width="stretch")
+table(dates)
+
+with st.container():
     st.subheader("What was cleaned out")
     report = queries.cleaning_report(con, filters.months)
     raw_rows = int(report["trips"].sum())

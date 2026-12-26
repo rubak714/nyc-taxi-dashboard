@@ -191,6 +191,34 @@ def month_line(
     return _style((line + dots + labels).properties(height=300))
 
 
+def date_line(df: pd.DataFrame) -> alt.Chart:
+    base = alt.Chart(df).encode(
+        x=alt.X(
+            "date:T",
+            title=None,
+            axis=alt.Axis(format="%b", tickCount="month", grid=False, labelAngle=0),
+        ),
+        y=alt.Y("trips:Q", title="Trips", axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5)),
+        tooltip=[
+            alt.Tooltip("date:T", title="Date", format="%A, %-d %B %Y"),
+            alt.Tooltip("trips:Q", title="Trips", format=","),
+        ],
+    )
+    area = base.mark_area(color=BLUE, opacity=0.1)
+    line = base.mark_line(color=BLUE, strokeWidth=1.5, strokeJoin="round")
+    # Invisible, but wide enough to make every single day easy to point at.
+    targets = base.mark_circle(size=150, opacity=0)
+
+    def label(row: int, dy: int) -> alt.Chart:
+        point = base.properties(data=df.loc[[row]])
+        dot = point.mark_circle(color=BLUE, size=80, stroke="white", strokeWidth=2, opacity=1)
+        text = point.mark_text(dy=dy, color=INK, fontSize=12, align="right", dx=-6)
+        return dot + text.encode(text=alt.Text("date:T", format="%-d %B"))
+
+    ends = label(df["trips"].idxmax(), -8) + label(df["trips"].idxmin(), 8)
+    return _style((area + line + targets + ends).properties(height=260))
+
+
 def zone_bars(df: pd.DataFrame) -> alt.Chart:
     base = alt.Chart(df).encode(
         y=alt.Y(

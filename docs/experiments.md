@@ -97,3 +97,24 @@ metered trips only.
 in a thousand. They only stop broken clocks from spoiling the averages.
 
 `python -m experiments.limits`
+
+## 5. What would the usual filter have done?
+
+A common way to clean this data is one line: fare, distance and duration above zero.
+
+<!-- naive-filter:start -->
+| Period | Trips kept here | Trips the one-line filter keeps | Lost |
+|---|---:|---:|---:|
+| All of 2025 | 47,488,785 | 44,144,818 | 7.0% |
+| November | 4,096,285 | 3,641,397 | 11.1% |
+| December | 4,216,377 | 4,047,315 | 4.0% |
+| Monday to Friday, 4 pm to 8 pm | 9,154,468 | 8,035,868 | 12.2% |
+| Monday to Friday, all other hours | 24,714,256 | 23,349,215 | 5.5% |
+
+Trips per day from November to December: **-0.4%** with the rules used here, **+7.6%** with the one-line filter.
+<!-- naive-filter:end -->
+
+**Answer:** it would have changed the story. The evening rush would look smaller than it is, and
+December would look like growth.
+
+`python -m experiments.naive_filter`

@@ -20,7 +20,15 @@ INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 HOUR_LABEL = "(datum.value % 12 || 12) + (datum.value < 12 ? ' am' : ' pm')"
 # 0, 500, 2k
 COUNT_LABEL = "datum.value >= 1000 ? format(datum.value, '~s') : format(datum.value, ',')"
-PER_DAY = alt.Tooltip("trips_per_day:Q", title="Trips per day", format=",.0f")
+
+
+def per_day_format(largest: float) -> str:
+    """Quiet places have less than one trip per day, which must not be rounded to zero."""
+    return ",.0f" if largest >= 100 else ",.1f"
+
+
+def _per_day(df: pd.DataFrame) -> dict:
+    return {"title": "Trips per day", "format": per_day_format(df["trips_per_day"].max())}
 
 
 def _style(chart: alt.Chart) -> alt.Chart:
@@ -60,7 +68,7 @@ def hour_bars(df: pd.DataFrame) -> alt.Chart:
         ),
         tooltip=[
             alt.Tooltip("clock:N", title="Pickup hour"),
-            PER_DAY,
+            alt.Tooltip("trips_per_day:Q", **_per_day(df)),
             alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
         ],
     )
@@ -71,7 +79,7 @@ def hour_bars(df: pd.DataFrame) -> alt.Chart:
         )
         .transform_filter("datum.rank == 1")
         .mark_text(dy=-8, color=INK, fontSize=12)
-        .encode(text=alt.Text("trips_per_day:Q", format=",.0f"))
+        .encode(text=alt.Text("trips_per_day:Q", format=per_day_format(df["trips_per_day"].max())))
     )
     return _style((bars + peak).properties(height=300))
 
@@ -125,7 +133,11 @@ def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:
             tooltip=[
                 alt.Tooltip("day:N", title="Weekday"),
                 alt.Tooltip("clock:N", title="Pickup hour"),
-                alt.Tooltip("trips_per_day:Q", title="Average trips", format=",.0f"),
+                alt.Tooltip(
+                    "trips_per_day:Q",
+                    title="Average trips",
+                    format=per_day_format(df["trips_per_day"].max()),
+                ),
             ],
         )
         .properties(height=alt.Step(31))
@@ -140,7 +152,10 @@ def weekday_bars(df: pd.DataFrame) -> alt.Chart:
     base = alt.Chart(df).encode(
         x=alt.X("day:O", title=None, sort=WEEKDAYS, axis=alt.Axis(labelAngle=0)),
         y=alt.Y("trips_per_day:Q", title="Trips per day", axis=alt.Axis(labelExpr=COUNT_LABEL)),
-        tooltip=[alt.Tooltip("day:N", title="Weekday"), PER_DAY],
+        tooltip=[
+            alt.Tooltip("day:N", title="Weekday"),
+            alt.Tooltip("trips_per_day:Q", **_per_day(df)),
+        ],
     )
     bars = base.mark_bar(width={"band": 0.5}, cornerRadiusEnd=4).encode(
         color=alt.Color(
@@ -151,7 +166,7 @@ def weekday_bars(df: pd.DataFrame) -> alt.Chart:
         )
     )
     labels = base.mark_text(dy=-8, color=INK, fontSize=12).encode(
-        text=alt.Text("trips_per_day:Q", format=",.0f")
+        text=alt.Text("trips_per_day:Q", format=per_day_format(df["trips_per_day"].max()))
     )
     return _style((bars + labels).properties(height=300))
 
@@ -170,7 +185,7 @@ def month_line(
         y=alt.Y(f"{column}:Q", title=title, axis=alt.Axis(labelExpr=COUNT_LABEL, tickCount=5)),
         tooltip=[
             alt.Tooltip("yearmonth(date):T", title="Month", format="%B %Y"),
-            PER_DAY,
+            alt.Tooltip("trips_per_day:Q", **_per_day(df)),
             alt.Tooltip("trips:Q", title="Total trips", format=","),
             alt.Tooltip("avg_fare:Q", title="Average fare", format="$.2f"),
             alt.Tooltip("mph:Q", title="Average speed (mph)", format=".1f"),
@@ -235,14 +250,14 @@ def zone_bars(df: pd.DataFrame) -> alt.Chart:
         tooltip=[
             alt.Tooltip("zone:N", title="Zone"),
             alt.Tooltip("borough:N", title="Borough"),
-            PER_DAY,
+            alt.Tooltip("trips_per_day:Q", **_per_day(df)),
             alt.Tooltip("trips:Q", title="Total trips", format=","),
             alt.Tooltip("share:Q", title="Share of trips", format=".1%"),
         ],
     )
     bars = base.mark_bar(color=ORANGE, size=14, cornerRadiusEnd=4)
     labels = base.mark_text(align="left", dx=6, color=MUTED, fontSize=12).encode(
-        text=alt.Text("trips_per_day:Q", format=",.0f")
+        text=alt.Text("trips_per_day:Q", format=per_day_format(df["trips_per_day"].max()))
     )
     return _style((bars + labels).properties(height=max(120, 26 * len(df))))
 

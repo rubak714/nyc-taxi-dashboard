@@ -40,3 +40,8 @@ def test_a_quiet_borough_on_one_weekday_still_works(page, borough):
     page.button_group[0].set_value([2])
     page.select_slider[0].set_range("2025-01", "2025-01").run()
     assert not page.exception
+
+
+def test_a_quiet_borough_is_not_rounded_to_whole_trips(page):
+    page.selectbox[0].select("Staten Island").run()
+    assert tile(page, "Trips per day") == "12.0"

@@ -100,7 +100,9 @@ tiles[0].metric(
     "Trips",
     f"{totals['trips'] / 1e6:.1f}M" if totals["trips"] >= 1e6 else f"{int(totals['trips']):,}",
 )
-tiles[1].metric("Trips per day", f"{totals['trips_per_day']:,.0f}")
+tiles[1].metric(
+    "Trips per day", format(totals["trips_per_day"], charts.per_day_format(totals["trips_per_day"]))
+)
 tiles[2].metric("Busiest pickup hour", f"{peak % 12 or 12} to {charts.clock((peak + 1) % 24)}")
 tiles[3].metric(
     "Average metered fare",
@@ -144,12 +146,13 @@ with right.container(border=True, key="card6", height="stretch"):
 
 by_month = queries.by_month(con, filters)
 if len(by_month) > 1:
+    per_day = charts.per_day_format(by_month["trips_per_day"].max())
     left, right = st.columns(2)
     with left.container(border=True, key="card7", height="stretch"):
         section("show_chart", "blue", "Trips month by month")
         st.caption("Per day, so short and long months compare fairly")
         st.altair_chart(
-            charts.month_line(by_month, "trips_per_day", "Trips per day", charts.BLUE, ",.0f"),
+            charts.month_line(by_month, "trips_per_day", "Trips per day", charts.BLUE, per_day),
             width="stretch",
         )
         table(by_month)

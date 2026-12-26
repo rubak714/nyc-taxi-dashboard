@@ -12,19 +12,14 @@ records the city published for 2025, and shows openly what is wrong with them.
 ![Real open data](https://img.shields.io/badge/data-real%2C%20open-0F766E)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
-## 👋 Hi, I am Rubaiya
+![The dashboard: headline numbers, pickups by hour, by weekday, and the average speed](docs/screenshots/dashboard.png)
 
-I have a Master's degree in IT, I am based in Germany, and I am interested in machine learning
-and IT infrastructure. This project takes all 48.7 million yellow taxi records New York published for
-2025 and turns them into one page you can filter.
+> [!IMPORTANT]
+> **The trips are real, the errors in them too.** An AI assistant wrote most of this project, and I say
+> [exactly which parts](docs/AI_ASSISTANCE.md).
 
-> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and this
-> page. Who did what is in [How this was built](#%EF%B8%8F-how-this-was-built-honestly).
-
-![Dashboard showing pickups by hour, a weekday heatmap, the busiest zones and a month comparison](docs/screenshots/dashboard.png)
-
-You can filter by month range, weekday and pickup borough. Every chart also has a table view,
-so nobody has to read values off a colour.
+⏱️ **In a hurry?** Look at the [results](#-results), at [what the data tried to hide](#-what-the-data-tried-to-hide)
+and at [the case of the missing miles](docs/FOOTPRINTS.md#%EF%B8%8F-the-case-of-the-missing-miles).
 
 ## 📊 What the 2025 data shows
 

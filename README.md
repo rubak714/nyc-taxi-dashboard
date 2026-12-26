@@ -49,6 +49,33 @@ count everything that is removed.
 The life of a row and what happens after a click: [architecture](docs/ARCHITECTURE.md). Every file and
 column: [the data](docs/DATA.md)
 
+## 🚀 Start it
+
+Tested with Python 3.13.
+
+```bash
+git clone https://github.com/rubak714/nyc-taxi-dashboard.git
+cd nyc-taxi-dashboard
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The page opens at <http://localhost:8501>.
+
+The summary files the dashboard needs are in the repo (6 MB), so there is nothing to download.
+
+To rebuild them from the raw data (about 830 MB):
+
+```bash
+python -m taxi.download          # or a sample: --months 1 2
+python -m taxi.build
+```
+
+The build summarises whatever months are in `data/raw`. Something does not work?
+[Troubleshooting](docs/TROUBLESHOOTING.md)
+
 ## 📊 What the 2025 data shows
 
 <!-- findings:start -->
@@ -64,30 +91,6 @@ column: [the data](docs/DATA.md)
 - 🐢 **Slowest hour:** 5 pm to 6 pm with 10.2 mph. Fastest: 5 am to 6 am with 20.6 mph.
 - 💵 **Average trip:** 3.5 miles, 17 minutes, $19.67 on the meter.
 <!-- findings:end -->
-
-## 🚀 Run it
-
-Tested with Python 3.13.
-
-```bash
-git clone https://github.com/rubak714/nyc-taxi-dashboard.git
-cd nyc-taxi-dashboard
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-The summary files the dashboard needs are in the repo (6 MB), so there is nothing to download.
-
-To rebuild them from the raw data (about 830 MB):
-
-```bash
-python -m taxi.download          # or a sample: --months 1 2
-python -m taxi.build
-```
-
-The build summarises whatever months are in `data/raw`.
 
 ## 🧹 What was cleaned out
 

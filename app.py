@@ -120,9 +120,9 @@ with right:
         f"({(raw_rows - kept) / raw_rows:.1%}) were removed in these months."
     )
     st.markdown(
-        f"In the trips shown, {int(totals['no_fare']):,} have an unusable fare and "
-        f"{int(totals['no_time']):,} an unusable duration. They count as pickups but are "
-        "left out of the fare, duration and speed averages."
+        f"In the trips shown, {int(totals['no_fare']):,} have an unusable fare, "
+        f"{int(totals['no_distance']):,} no distance and {int(totals['no_time']):,} no "
+        "duration. They count as pickups but are left out of the matching averages."
     )
     removed = report[report["outcome"] != "Kept"].assign(share=lambda d: d["share"] * 100)
     st.dataframe(

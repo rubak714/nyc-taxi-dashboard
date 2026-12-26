@@ -80,9 +80,10 @@ def totals(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.Series:
         SELECT coalesce(sum(trips), 0)::BIGINT AS trips,
                sum(trips) / (SELECT sum(days) FROM calendar) AS trips_per_day,
                sum(fare) / sum(fare_trips)    AS avg_fare,
-               sum(miles) / sum(trips)   AS avg_miles,
+               sum(miles) / sum(measured_trips) AS avg_miles,
                sum(minutes) / sum(timed_trips) AS avg_minutes,
                (sum(trips) - sum(fare_trips))::BIGINT AS no_fare,
+               (sum(trips) - sum(measured_trips))::BIGINT AS no_distance,
                (sum(trips) - sum(timed_trips))::BIGINT AS no_time
         FROM selected
         """,
@@ -97,7 +98,7 @@ def by_hour(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
         SELECT h.hour::INTEGER AS hour,
                coalesce(sum(trips), 0)::BIGINT AS trips,
                coalesce(sum(trips), 0) / (SELECT sum(days) FROM calendar) AS trips_per_day,
-               sum(timed_miles) / (sum(minutes) / 60) AS mph
+               sum(speed_miles) / (sum(speed_minutes) / 60) AS mph
         FROM range(24) h(hour) LEFT JOIN selected s ON s.hour = h.hour
         GROUP BY h.hour ORDER BY h.hour
         """,
@@ -132,7 +133,7 @@ def by_month(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.DataFrame:
                coalesce(sum(s.trips), 0)::BIGINT AS trips,
                coalesce(sum(s.trips), 0) / n.days AS trips_per_day,
                sum(s.fare) / sum(s.fare_trips) AS avg_fare,
-               sum(s.timed_miles) / (sum(s.minutes) / 60) AS mph
+               sum(s.speed_miles) / (sum(s.speed_minutes) / 60) AS mph
         FROM n LEFT JOIN selected s ON s.month = n.month
         GROUP BY n.month, n.days ORDER BY n.month
         """,

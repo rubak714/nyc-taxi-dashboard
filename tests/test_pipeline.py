@@ -12,7 +12,7 @@ from taxi.queries import Filters
 
 JAN, FEB = "2025-01", "2025-02"
 
-# pickup, dropoff, miles, fare, zone, payment type
+# pickup, dropoff, miles, fare, zone, payment type. All trips end in zone 1.
 JANUARY = [
     ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 10.0, 1, 1),  # Monday
     ("2025-01-06 08:30", "2025-01-06 08:40", 4.0, 20.0, 1, 1),  # Monday
@@ -37,9 +37,9 @@ def write_month(path: Path, rows) -> None:
     con.execute(
         """CREATE TABLE t (tpep_pickup_datetime TIMESTAMP, tpep_dropoff_datetime TIMESTAMP,
            trip_distance DOUBLE, fare_amount DOUBLE, PULocationID INTEGER,
-           payment_type BIGINT)"""
+           payment_type BIGINT, DOLocationID INTEGER DEFAULT 1)"""
     )
-    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?, ?)", rows)
+    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?, ?, DEFAULT)", rows)
     con.execute(f"COPY t TO '{path.as_posix()}' (FORMAT parquet)")
 
 
@@ -78,6 +78,20 @@ def test_missing_values_are_removed_not_kept(tmp_path):
     )
     (tmp_path / "taxi_zone_lookup.csv").write_text(ZONES_CSV)
     assert "Kept" not in build(tmp_path, tmp_path / "out")
+
+
+def test_a_trip_without_distance_is_kept_only_if_it_clearly_drove(tmp_path):
+    write_month(
+        tmp_path / f"yellow_tripdata_{JAN}.parquet",
+        [
+            ("2025-01-06 08:00", "2025-01-06 08:20", 0.0, 10.0, 2, 0),  # other zone, 20 minutes
+            ("2025-01-06 08:00", "2025-01-06 08:20", 0.0, 10.0, 1, 0),  # ends where it began
+            ("2025-01-06 08:00", "2025-01-06 08:01", 0.0, 10.0, 2, 0),  # over after a minute
+        ],
+    )
+    (tmp_path / "taxi_zone_lookup.csv").write_text(ZONES_CSV)
+    report = build(tmp_path, tmp_path / "out")
+    assert report == {"Kept": 1, "No distance and no sign of a trip": 2}
 
 
 def test_real_trips_with_one_bad_field_count_but_do_not_skew_averages(tmp_path):

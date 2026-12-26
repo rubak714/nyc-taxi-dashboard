@@ -92,7 +92,7 @@ click away under "View as table".
 
 </details>
 
-## 📊 What the 2025 data shows
+## 📊 Results
 
 <!-- findings:start -->
 | On an average day | Most | Least |
@@ -107,6 +107,8 @@ click away under "View as table".
 - 🐢 **Slowest hour:** 5 pm to 6 pm with 10.2 mph. Fastest: 5 am to 6 am with 20.6 mph.
 - 💵 **Average trip:** 3.5 miles, 17 minutes, $19.67 on the meter.
 <!-- findings:end -->
+
+A script writes these numbers, nobody types them, and a test fails when they are out of date.
 
 ## 🧹 What was cleaned out
 

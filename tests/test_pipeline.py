@@ -100,16 +100,17 @@ def test_real_trips_with_one_bad_field_count_but_do_not_skew_averages(tmp_path):
         [
             ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 10.0, 1, 1),
             ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, -4.0, 1, 0),  # flex, bad fare
+            ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 99.0, 1, 0),  # flex, unreliable fare
             ("2025-01-06 08:00", "2025-01-06 08:10", 2.0, 863372.12, 1, 1),  # typo fare
             ("2025-01-06 08:00", "2025-01-06 08:00", 9.0, 10.0, 1, 1),  # no drop-off time
         ],
     )
     (tmp_path / "taxi_zone_lookup.csv").write_text(ZONES_CSV)
-    assert build(tmp_path, tmp_path / "out") == {"Kept": 4}
+    assert build(tmp_path, tmp_path / "out") == {"Kept": 5}
     con = queries.connect(tmp_path / "out")
     totals = queries.totals(con, Filters((JAN,)))
-    assert (totals["trips"], totals["avg_fare"], totals["avg_minutes"]) == (4, 10.0, 10.0)
-    assert (totals["no_fare"], totals["no_time"]) == (2, 1)
+    assert (totals["trips"], totals["avg_fare"], totals["avg_minutes"]) == (5, 10.0, 10.0)
+    assert (totals["no_fare"], totals["no_time"]) == (3, 1)
     # 6 timed miles in 30 minutes; the 9 untimed miles must not inflate the speed
     assert queries.by_hour(con, Filters((JAN,))).loc[8, "mph"] == 12.0
 

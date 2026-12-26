@@ -79,7 +79,9 @@ tiles[0].metric(
 tiles[1].metric("Trips per day", f"{totals['trips_per_day']:,.0f}")
 tiles[2].metric("Busiest pickup hour", f"{charts.clock(peak)} to {charts.clock((peak + 1) % 24)}")
 tiles[3].metric(
-    "Average fare", f"${totals['avg_fare']:.2f}", help="Before tips, tolls and surcharges."
+    "Average metered fare",
+    f"${totals['avg_fare']:.2f}",
+    help="Before tips, tolls and surcharges. App-booked flex fares are left out.",
 )
 tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_minutes']:.0f} min")
 
@@ -125,8 +127,8 @@ if len(by_month) > 1:
         )
         table(by_month)
     with right:
-        st.subheader("Average fare month by month")
-        st.caption("Before tips, tolls and surcharges")
+        st.subheader("Average metered fare month by month")
+        st.caption("Before tips, tolls and surcharges, without app-booked flex fares")
         st.altair_chart(
             charts.month_line(by_month, "avg_fare", "Dollars", charts.VIOLET, "$.2f"),
             width="stretch",

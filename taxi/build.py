@@ -33,10 +33,11 @@ RULES: list[tuple[str, str]] = [
 # Some real trips have one unusable field. Dropping them would undercount pickups
 # (and fake a jump in December 2025, when TLC's negative flex fares stop), so the trip
 # is kept and only the bad field is ignored in averages:
-# - flex-fare trips, about one in six of which carry a negative fare
+# - flex-fare trips: about one in six has a negative fare until November, then the field
+#   changes its meaning and the average jumps from $16 to $28. No flex fare is averaged.
 # - about 946,000 trips, mostly flex fare, with a duration and two zones but no distance
 # - vendor 7, which reports every drop-off time as equal to the pickup time
-KNOWN_FARE = "CASE WHEN raw_fare > 0 AND raw_fare <= 1000 THEN raw_fare END"
+KNOWN_FARE = "CASE WHEN raw_fare > 0 AND raw_fare <= 1000 AND payment_type <> 0 THEN raw_fare END"
 KNOWN_MILES = "CASE WHEN raw_miles > 0 THEN raw_miles END"
 KNOWN_MINUTES = "CASE WHEN raw_minutes > 0 THEN raw_minutes END"
 

@@ -54,6 +54,11 @@ con = database()
 all_months = queries.months(con)
 
 st.title("When and where NYC yellow taxis get busy")
+# The checker stripe of the classic New York cab.
+st.html(
+    "<div style='height: 14px; border-radius: 3px; background:"
+    " repeating-conic-gradient(#191919 0 25%, #ffc72c 0 50%) 0 0 / 14px 14px'></div>"
+)
 
 f_month, f_day, f_borough = st.columns([3, 4, 2])
 month_range = (

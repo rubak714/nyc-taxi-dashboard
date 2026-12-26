@@ -142,6 +142,17 @@ and the result was wrong.
 The usual one-line filter would have lost 7% of all trips, and 12% in the evening rush. December would
 have looked 7.6% busier than November, although it was 0.4% quieter.
 
+## 👣 Rubaiya's Engineering Footprints
+
+The path to this dashboard, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes five minutes.
+
+| | |
+|---|---|
+| 🌱 **Curiosity Before Code** | Did a taxi with zero miles drive? Mostly yes |
+| 🏛️ **The Failure Museum** | Five real mistakes that all looked fine |
+| 🕵️ **The Case of the Missing Miles** | How one doubtful sentence led to 946,000 trips |
+| 💬 **Rubaiya Asked, Claude Checked** | Four requests that changed the project |
+
 ## 🚧 What it cannot tell you
 
 - Yellow taxis only. Uber, Lyft and green cabs are not included.

@@ -1,4 +1,7 @@
-"""Altair charts. One blue for bars and lines; the heatmap uses a light-to-dark blue ramp."""
+"""Altair charts. Each subject keeps one colour, and value ramps go from light to dark."""
+
+import json
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -7,6 +10,7 @@ from taxi.queries import WEEKDAYS
 
 BLUE = "#257de0"
 RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
+WARM_RAMP = ["#fdebdf", "#f9b48d", "#f47230", "#b94a12", "#7a2d06"]
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
 # 0 -> "12 am", 13 -> "1 pm"
@@ -164,3 +168,34 @@ def zone_bars(df: pd.DataFrame) -> alt.Chart:
         text=alt.Text("trips_per_day:Q", format=",.0f")
     )
     return _style((bars + labels).properties(height=max(120, 26 * len(df))))
+
+
+def zone_map(df: pd.DataFrame, shapes: Path) -> alt.Chart:
+    features = {f["id"]: f for f in json.loads(shapes.read_text())["features"]}
+    rows = [
+        features[row["zone_id"]] | {"properties": row}
+        for row in df.to_dict("records")
+        if row["zone_id"] in features
+    ]
+    return _style(
+        alt.Chart(alt.Data(values=rows))
+        .mark_geoshape(stroke="white", strokeWidth=0.5)
+        .encode(
+            # A few Manhattan zones have most trips. The square root keeps the rest visible.
+            color=alt.Color(
+                "properties.trips_per_day:Q",
+                title="Trips per day",
+                scale=alt.Scale(type="sqrt", range=WARM_RAMP, domainMin=0),
+                legend=alt.Legend(orient="bottom", labelExpr=COUNT_LABEL, gradientLength=220),
+            ),
+            tooltip=[
+                alt.Tooltip("properties.zone:N", title="Zone"),
+                alt.Tooltip("properties.borough:N", title="Borough"),
+                alt.Tooltip("properties.trips_per_day:Q", title="Trips per day", format=",.1f"),
+                alt.Tooltip("properties.share:Q", title="Share of trips", format=".2%"),
+            ],
+        )
+        # The coordinates are already flat, so there is no globe to project.
+        .project(type="identity", reflectY=True)
+        .properties(height=430)
+    )

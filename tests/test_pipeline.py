@@ -141,7 +141,7 @@ def test_averages_are_weighted_by_trips(built):
 
 def test_unknown_zone_is_not_ranked_but_still_counts_in_the_share(built):
     _, con = built
-    zones = queries.top_zones(con, Filters((JAN,)))
+    zones = queries.by_zone(con, Filters((JAN,)))
     assert set(zones["zone"]) == {"Midtown", "JFK Airport"}
     assert zones["share"].sum() == pytest.approx(4 / 5)
 

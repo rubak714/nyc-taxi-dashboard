@@ -94,14 +94,19 @@ with right:
     st.altair_chart(charts.weekday_heatmap(grid), width="stretch")
     table(grid.assign(weekday=grid["weekday"].map(lambda d: WEEKDAYS[d - 1])))
 
+zones = queries.by_zone(con, filters)
 left, right = st.columns(2, gap="large")
 with left:
-    st.subheader("Busiest pickup zones")
-    zones = queries.top_zones(con, filters)
-    st.caption("Average trips per day")
-    st.altair_chart(charts.zone_bars(zones), width="stretch")
-    table(zones)
+    st.subheader("Where trips begin")
+    st.altair_chart(charts.zone_map(zones, SUMMARY / "zones.geojson"), width="stretch")
 with right:
+    st.subheader("Busiest pickup zones")
+    st.caption("Average trips per day")
+    st.altair_chart(charts.zone_bars(zones.head(15)), width="stretch")
+    table(zones)
+
+left, right = st.columns(2, gap="large")
+with left:
     st.subheader("Month by month")
     by_month = queries.by_month(con, filters)
     if len(by_month) > 1:
@@ -110,7 +115,7 @@ with right:
     else:
         st.caption("Widen the month range to compare months.")
     table(by_month)
-
+with right:
     st.subheader("What was cleaned out")
     report = queries.cleaning_report(con, filters.months)
     raw_rows = int(report["trips"].sum())

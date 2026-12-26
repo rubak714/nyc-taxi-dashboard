@@ -71,19 +71,20 @@ if not totals["trips"]:
 hours = queries.by_hour(con, filters)
 peak = int(hours.loc[hours["trips"].idxmax(), "hour"])
 
-tiles = st.columns(5)
+tiles = st.columns(6)
 tiles[0].metric(
     "Trips",
     f"{totals['trips'] / 1e6:.1f}M" if totals["trips"] >= 1e6 else f"{int(totals['trips']):,}",
 )
 tiles[1].metric("Trips per day", f"{totals['trips_per_day']:,.0f}")
-tiles[2].metric("Busiest pickup hour", f"{charts.clock(peak)} to {charts.clock((peak + 1) % 24)}")
+tiles[2].metric("Busiest pickup hour", f"{peak % 12 or 12} to {charts.clock((peak + 1) % 24)}")
 tiles[3].metric(
     "Average metered fare",
     f"${totals['avg_fare']:.2f}",
     help="Before tips, tolls and surcharges. App-booked flex fares are left out.",
 )
 tiles[4].metric("Average trip", f"{totals['avg_miles']:.1f} mi, {totals['avg_minutes']:.0f} min")
+tiles[5].metric("Average speed", f"{totals['mph']:.1f} mph")
 
 left, right = st.columns(2, gap="large")
 with left:

@@ -88,6 +88,7 @@ def totals(con: duckdb.DuckDBPyConnection, filters: Filters) -> pd.Series:
                sum(fare) / sum(fare_trips)    AS avg_fare,
                sum(miles) / sum(measured_trips) AS avg_miles,
                sum(minutes) / sum(timed_trips) AS avg_minutes,
+               sum(speed_miles) / (sum(speed_minutes) / 60) AS mph,
                (sum(trips) - sum(fare_trips))::BIGINT AS no_fare,
                (sum(trips) - sum(measured_trips))::BIGINT AS no_distance,
                (sum(trips) - sum(timed_trips))::BIGINT AS no_time

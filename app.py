@@ -177,7 +177,7 @@ with st.container(border=True, key="card10"):
         f"({(raw_rows - kept) / raw_rows:.1%}) were removed in these months."
     )
     st.markdown(
-        f"In the trips shown, {int(totals['no_fare']):,} have an unusable fare, "
+        f"In the trips shown, {int(totals['no_fare']):,} have no reliable fare, "
         f"{int(totals['no_distance']):,} no distance and {int(totals['no_time']):,} no "
         "duration. They count as pickups but are left out of the matching averages."
     )

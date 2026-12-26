@@ -20,10 +20,19 @@ so nobody has to read values off a colour.
 
 ## 📊 What the 2025 data shows
 
-- **6 pm to 7 pm is the busiest pickup hour**, with 8,517 trips on an average day. 4 am is the quietest, with 946.
-- **Saturday is the busiest day** (140,832 trips) and Monday the quietest (108,933).
-- **Upper East Side South is the busiest zone overall.** On weekends JFK Airport and the East Village lead instead.
-- **May was the busiest month** (141,154 trips a day) and January the quietest (107,326).
+<!-- findings:start -->
+| On an average day | Most | Least |
+|---|---:|---:|
+| Hour | 6 pm to 7 pm (9,276 trips) | 4 am to 5 am (950) |
+| Weekday | Sat (141,220 trips) | Mon (111,333) |
+| Month | May (144,368 trips) | January (109,205) |
+| Single date | 1 November (179,578 trips) | 25 December (66,283) |
+
+- 📍 **Busiest zones:** Upper East Side South, Midtown Center, JFK Airport. On weekends: JFK Airport, East Village, Upper East Side South.
+- 🗽 **86% of all trips** begin in Manhattan.
+- 🐢 **Slowest hour:** 5 pm to 6 pm with 10.2 mph. Fastest: 5 am to 6 am with 20.6 mph.
+- 💵 **Average trip:** 3.5 miles, 17 minutes, $19.67 on the meter.
+<!-- findings:end -->
 
 ## 🚀 Run it
 
@@ -38,7 +47,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The summary files the dashboard needs are in the repo (7 MB), so there is nothing to download.
+The summary files the dashboard needs are in the repo (6 MB), so there is nothing to download.
 
 To rebuild them from the raw data (about 830 MB):
 
@@ -53,7 +62,7 @@ The build summarises whatever months are in `data/raw`.
 
 ```
 TLC Parquet files ──> taxi/build.py ──> data/summary/*.parquet ──> app.py
-   48.7M rows         DuckDB: clean,       7 MB, committed         Streamlit
+   48.7M rows         DuckDB: clean,       6 MB, committed         Streamlit
                       then aggregate
 ```
 
@@ -66,35 +75,26 @@ choosing one weekday divides by the number of those weekdays only.
 
 ## 🧹 What was cleaned out
 
-2,179,751 rows (4.5%) were removed. Each is counted once, under the first rule it breaks:
+Each row is counted once, under the first rule it breaks:
 
-| Reason | Rows |
-|---|---:|
-| Zero or missing distance | 1,347,474 |
-| Refund or correction entry (negative fare) | 801,529 |
-| Longer than 6 hours | 14,844 |
-| Average speed above 80 mph | 13,466 |
-| Drop-off before pickup | 2,224 |
-| Pickup outside the file's month | 214 |
+<!-- cleaning:start -->
+| What happened to the row | Rows | Share |
+|---|---:|---:|
+| Kept | 47,488,785 | 97.47% |
+| Refund or correction entry | 801,529 | 1.65% |
+| No distance and no sign of a trip | 401,540 | 0.82% |
+| Longer than 6 hours | 14,844 | 0.03% |
+| Average speed above 80 mph | 13,466 | 0.03% |
+| Drop-off before pickup | 2,224 | 0.00% |
+| Pickup outside the file's month | 214 | 0.00% |
+<!-- cleaning:end -->
 
-### 🧩 Two traps in the data
-
-The obvious filters, "fare above zero" and "drop-off after pickup", would have deleted about
-2.4 million more trips that look real:
-
-- **Negative fares on app-booked trips.** About 1 in 6 "flex fare" trips (payment type 0) has a negative
-  fare from January to November, and almost none in December. Claude checked May, and none
-  of them had a matching positive entry, so they do not look like refunds. Removing them
-  makes December look 8% busier than November, when it was really 1% quieter.
-- **Missing drop-off times.** One vendor (ID 7) reports every drop-off as the same second as the pickup.
-
-These trips count as pickups, but the unusable fare or duration is left out of the averages.
-Fares above $1,000 are treated the same way; the largest was $863,372.
+Some trips are real but have one broken column. They stay, and only the broken column is ignored.
+Why, and how that was checked: [experiments](docs/experiments.md)
 
 ## 🚧 What it cannot tell you
 
 - Yellow taxis only. Uber, Lyft and green cabs are not included.
-- Some rows with zero distance may be real trips whose distance was not recorded. They are removed anyway.
 - Trips with an unknown zone, or one outside the city, count in totals but are not ranked.
 
 ## ✅ Tests

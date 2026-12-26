@@ -104,6 +104,30 @@ def weekday_heatmap(df: pd.DataFrame) -> alt.Chart:
     )
 
 
+def weekday_bars(df: pd.DataFrame) -> alt.Chart:
+    """Expects the weekday x hour table and adds up the hours of each day."""
+    df = df.groupby("weekday", as_index=False)["trips_per_day"].sum()
+    df["day"] = df["weekday"].map(lambda d: WEEKDAYS[d - 1])
+    df["part"] = df["weekday"].map(lambda d: "Weekend" if d > 5 else "Working week")
+    base = alt.Chart(df).encode(
+        x=alt.X("day:O", title=None, sort=WEEKDAYS, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("trips_per_day:Q", title="Trips per day", axis=alt.Axis(labelExpr=COUNT_LABEL)),
+        tooltip=[alt.Tooltip("day:N", title="Weekday"), PER_DAY],
+    )
+    bars = base.mark_bar(width={"band": 0.5}, cornerRadiusEnd=4).encode(
+        color=alt.Color(
+            "part:N",
+            title=None,
+            scale=alt.Scale(domain=["Working week", "Weekend"], range=[BLUE, ORANGE]),
+            legend=alt.Legend(orient="top"),
+        )
+    )
+    labels = base.mark_text(dy=-8, color=INK, fontSize=12).encode(
+        text=alt.Text("trips_per_day:Q", format=",.0f")
+    )
+    return _style((bars + labels).properties(height=300))
+
+
 def month_line(df: pd.DataFrame) -> alt.Chart:
     df = df.assign(date=pd.to_datetime(df["month"] + "-01"))
     base = alt.Chart(df).encode(

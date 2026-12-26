@@ -94,6 +94,11 @@ with right:
     st.altair_chart(charts.weekday_heatmap(grid), width="stretch")
     table(grid.assign(weekday=grid["weekday"].map(lambda d: WEEKDAYS[d - 1])))
 
+left, right = st.columns(2, gap="large")
+with left:
+    st.subheader("Pickups by weekday")
+    st.altair_chart(charts.weekday_bars(grid), width="stretch")
+
 zones = queries.by_zone(con, filters)
 left, right = st.columns(2, gap="large")
 with left:

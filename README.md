@@ -196,30 +196,39 @@ pytest
 GitHub runs them on every push. The [experiments](docs/experiments.md) need the raw files, so they run
 only on request. Eight steps to check this project yourself: [check it yourself](docs/check-it-yourself.md)
 
-## 🛠️ How this was built (honestly)
+<details>
+<summary>📁 Folders in this repository</summary>
 
-The idea comes from a public list,
-[7 Coding Projects You Can Start Friday and Finish by Sunday](https://positive-bike-4d9.notion.site/7-Coding-Projects-You-Can-Start-Friday-and-Finish-by-Sunday-434d86ed222e81e2b2a5d24d654f8114).
-I asked Claude to build it and to take it further than the list does.
+```
+app.py            the page
+taxi/             download, cleaning, queries, charts, zone shapes
+data/summary/     the small files the page reads
+experiments/      the cleaning rules on trial, and the script for the results
+tests/            automatic tests
+docs/             architecture, data, decisions, experiments, footprints
+```
 
-| Job | 🤖 Claude | 🙋 Me |
-|---|:---:|:---:|
-| Picked the project and asked for more than the basic version | | ✅ |
-| Chose the coding guidelines in [CLAUDE.md](CLAUDE.md) | | ✅ |
-| Asked for this section, so nobody has to guess | | ✅ |
-| Chose the extras: heatmap, full year, summary files, tests | ✅ | |
-| Wrote the code, the tests and this README | ✅ | |
-| Found the two data traps and decided how to handle them | ✅ | |
-| Ran the build and the tests, and took the screenshot | ✅ | |
-| Owns this repository and every claim in it | | ✅ |
+</details>
 
-**What the list asked for:** one month of trips, pickups by hour and weekday, zone names, a weekday
-filter, and a full year as a stretch goal.
+<details>
+<summary>📖 Sources</summary>
 
-**What was added:** the weekday heatmap, borough and month filters, the summary files that let
-it run without a download, the cleaning report, and automated tests.
-
-## 🙏 Source and thanks
-
-- Data: [NYC Taxi & Limousine Commission trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+- [TLC trip record data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) and its
+  [data dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)
+- [DuckDB and Parquet](https://duckdb.org/docs/current/data/parquet/overview)
+- [Streamlit](https://docs.streamlit.io/) and [Altair](https://altair-viz.github.io/)
+- The idea: [7 Coding Projects You Can Start Friday and Finish by Sunday](https://positive-bike-4d9.notion.site/7-Coding-Projects-You-Can-Start-Friday-and-Finish-by-Sunday-434d86ed222e81e2b2a5d24d654f8114)
 - Coding guidelines: [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
+
+</details>
+
+## 🙋 Who made this
+
+I am Rubaiya. I have a Master's degree in IT, I live in Germany, and I am interested in machine learning
+and IT infrastructure. I chose the project, asked for more than the basic version, and set the rules for
+honesty and style.
+
+Claude, an AI assistant, designed and wrote the code, the tests, the experiments and the first version
+of the documents. It also found the errors in the data. What I have personally reviewed is recorded in
+[AI assistance](docs/AI_ASSISTANCE.md), and my own runs go into
+[check it yourself](docs/check-it-yourself.md#my-own-runs).

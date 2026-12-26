@@ -70,6 +70,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 - `python -m taxi.build` is the only place trips are cleaned. `taxi/queries.py` reads the summaries it writes.
 - Store totals in the summaries, never averages, so filters re-aggregate correctly.
-- Check changes with `ruff check .` and `pytest`. After changing a cleaning rule, rebuild and update the numbers in the README.
+- Check changes with `ruff check .` and `pytest`. After changing a cleaning rule, rebuild, then run `python -m experiments.results` and the scripts in `experiments/`.
 
 Guidelines above are from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).

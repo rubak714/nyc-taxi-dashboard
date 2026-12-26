@@ -7,6 +7,8 @@
   evening rush is higher than before: 9,276 instead of 8,517 trips between 6 pm and 7 pm.
 - The average fare no longer includes flex fares, because their meaning changes in December.
 - The speed is calculated only from trips that have both a distance and a duration.
+- Every rebuild gives exactly the same files.
+- Quiet zones show 0.4 trips per day instead of 0.
 
 ### Added
 - Map of all pickup zones, weekdays, speed, fares and every single day

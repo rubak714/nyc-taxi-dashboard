@@ -8,7 +8,8 @@ import pandas as pd
 
 from taxi.queries import WEEKDAYS
 
-BLUE = "#257de0"
+BLUE = "#257de0"  # trips
+ORANGE = "#f47230"  # places, and the weekend
 RAMP = ["#cce3fd", "#84b9f3", "#338ced", "#1757ac", "#0e3d7e"]
 WARM_RAMP = ["#fdebdf", "#f9b48d", "#f47230", "#b94a12", "#7a2d06"]
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -163,7 +164,7 @@ def zone_bars(df: pd.DataFrame) -> alt.Chart:
             alt.Tooltip("share:Q", title="Share of trips", format=".1%"),
         ],
     )
-    bars = base.mark_bar(color=BLUE, size=14, cornerRadiusEnd=4)
+    bars = base.mark_bar(color=ORANGE, size=14, cornerRadiusEnd=4)
     labels = base.mark_text(align="left", dx=6, color=MUTED, fontSize=12).encode(
         text=alt.Text("trips_per_day:Q", format=",.0f")
     )

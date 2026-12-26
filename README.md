@@ -13,7 +13,7 @@ and IT infrastructure. This project takes all 48.7 million yellow taxi records N
 > **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and this
 > page. Who did what is in [How this was built](#%EF%B8%8F-how-this-was-built-honestly).
 
-![Dashboard showing pickups by hour, a weekday heatmap, the busiest zones and a month comparison](docs/screenshot.png)
+![Dashboard showing pickups by hour, a weekday heatmap, the busiest zones and a month comparison](docs/screenshots/dashboard.png)
 
 You can filter by month range, weekday and pickup borough. Every chart also has a table view,
 so nobody has to read values off a colour.

@@ -153,6 +153,17 @@ The path to this dashboard, with its wrong turns. The [whole page](docs/FOOTPRIN
 | 🕵️ **The Case of the Missing Miles** | How one doubtful sentence led to 946,000 trips |
 | 💬 **Rubaiya Asked, Claude Checked** | Four requests that changed the project |
 
+## 🧠 Decisions and their price
+
+| Decision | Why | The price |
+|---|---|---|
+| DuckDB reads the raw files directly | 48.7 million rows do not have to fit into memory | the rules are SQL inside Python |
+| Small summary files in the repository | the page runs directly after `git clone` | they are rebuilt when a rule changes |
+| Totals, never averages | every filter gives a correct average | more columns |
+| Trips per day | February is shorter than March | one more division |
+
+All of them, with the alternatives: [technical decisions](docs/TECHNICAL_DECISIONS.md)
+
 ## 🚧 What it cannot tell you
 
 - Yellow taxis only. Uber, Lyft and green cabs are not included.

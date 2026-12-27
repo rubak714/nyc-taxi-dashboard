@@ -21,13 +21,14 @@ records the city published for 2025, and shows openly what is wrong with them.
 ⏱️ **In a hurry?** Look at the [results](#-results), at [what the data tried to hide](#-what-the-data-tried-to-hide)
 and at [the case of the missing miles](docs/FOOTPRINTS.md#%EF%B8%8F-the-case-of-the-missing-miles).
 
-| 🔎 Understand | 🛠️ Use | ✅ Check |
-|---|---|---|
-| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
-| [How it works](#-how-it-works) | [Look around](#%EF%B8%8F-look-around) | [What was cleaned out](#-what-was-cleaned-out) |
-| [Decisions](#-decisions-and-their-price) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [What the data tried to hide](#-what-the-data-tried-to-hide) |
-| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [The data](docs/DATA.md) | [Tests](#-tests) |
-| [Real work](#-what-it-has-to-do-with-real-work) | [Changelog](CHANGELOG.md) | [Limits](#-limits) |
+<table>
+<tr><th width="180" align="left">🔎 Understand</th><th width="330" align="left">🛠️ Use</th><th width="330" align="left">✅ Check</th></tr>
+<tr><td><a href="#-the-problem">The problem</a></td><td><a href="#-start-it">Start it</a></td><td><a href="#-results">Results</a></td></tr>
+<tr><td><a href="#-how-it-works">How it works</a></td><td><a href="#%EF%B8%8F-look-around">Look around</a></td><td><a href="#-what-was-cleaned-out">What was cleaned out</a></td></tr>
+<tr><td><a href="#-decisions-and-their-price">Decisions</a></td><td><a href="docs/TROUBLESHOOTING.md">Troubleshooting</a></td><td><a href="#-what-the-data-tried-to-hide">What the data tried to hide</a></td></tr>
+<tr><td><a href="#-rubaiyas-engineering-footprints">Engineering Footprints</a></td><td><a href="docs/DATA.md">The data</a></td><td><a href="#-tests">Tests</a></td></tr>
+<tr><td><a href="#-what-it-has-to-do-with-real-work">Real work</a></td><td><a href="CHANGELOG.md">Changelog</a></td><td><a href="#-limits">Limits</a></td></tr>
+</table>
 
 ## 🧭 The problem
 
@@ -46,13 +47,14 @@ count everything that is removed.
 
 ![Block diagram: raw trips are cleaned with DuckDB, summarised, queried and shown with Streamlit. Six questions decide whether a row is a trip, and three broken columns are ignored without losing the trip](docs/diagrams/how-it-works.svg)
 
-| Part | Job |
-|---|---|
-| `taxi/download.py` | loads the monthly files and the zone names |
-| `taxi/build.py` | asks every row six questions and writes totals, in about 5 seconds |
-| `taxi/queries.py` | one SQL function for each chart, all with the same filters |
-| `taxi/charts.py` | the charts, one colour for each subject |
-| `app.py` | the page |
+<table>
+<tr><th width="280" align="left">Part</th><th width="560" align="left">Job</th></tr>
+<tr><td><code>taxi/download.py</code></td><td>loads the monthly files and the zone names</td></tr>
+<tr><td><code>taxi/build.py</code></td><td>asks every row six questions and writes totals, in about 5 seconds</td></tr>
+<tr><td><code>taxi/queries.py</code></td><td>one SQL function for each chart, all with the same filters</td></tr>
+<tr><td><code>taxi/charts.py</code></td><td>the charts, one colour for each subject</td></tr>
+<tr><td><code>app.py</code></td><td>the page</td></tr>
+</table>
 
 The life of a row and what happens after a click: [architecture](docs/ARCHITECTURE.md). Every file and
 column: [the data](docs/DATA.md)
@@ -103,12 +105,13 @@ click away under "View as table".
 ## 📊 Results
 
 <!-- findings:start -->
-| On an average day | Most | Least |
-|---|---:|---:|
-| Hour | 6 pm to 7 pm (9,276 trips) | 4 am to 5 am (950) |
-| Weekday | Sat (141,220 trips) | Mon (111,333) |
-| Month | May (144,368 trips) | January (109,205) |
-| Single date | 1 November (179,578 trips) | 25 December (66,283) |
+<table>
+<tr><th width="180" align="left">On an average day</th><th width="330" align="left">Most</th><th width="330" align="left">Least</th></tr>
+<tr><td>Hour</td><td>6 pm to 7 pm (9,276 trips)</td><td>4 am to 5 am (950)</td></tr>
+<tr><td>Weekday</td><td>Sat (141,220 trips)</td><td>Mon (111,333)</td></tr>
+<tr><td>Month</td><td>May (144,368 trips)</td><td>January (109,205)</td></tr>
+<tr><td>Single date</td><td>1 November (179,578 trips)</td><td>25 December (66,283)</td></tr>
+</table>
 
 - 📍 **Busiest zones:** Upper East Side South, Midtown Center, JFK Airport. On weekends: JFK Airport, East Village, Upper East Side South.
 - 🗽 **86% of all trips** begin in Manhattan.
@@ -123,15 +126,16 @@ A script writes these numbers, nobody types them, and a test fails when they are
 Each row is counted once, under the first rule it breaks:
 
 <!-- cleaning:start -->
-| What happened to the row | Rows | Share |
-|---|---:|---:|
-| Kept | 47,488,785 | 97.47% |
-| Refund or correction entry | 801,529 | 1.65% |
-| No distance and no sign of a trip | 401,540 | 0.82% |
-| Longer than 6 hours | 14,844 | 0.03% |
-| Average speed above 80 mph | 13,466 | 0.03% |
-| Drop-off before pickup | 2,224 | 0.00% |
-| Pickup outside the file's month | 214 | 0.00% |
+<table>
+<tr><th width="180" align="left">What happened to the row</th><th width="330" align="left">Rows</th><th width="330" align="left">Share</th></tr>
+<tr><td>Kept</td><td>47,488,785</td><td>97.47%</td></tr>
+<tr><td>Refund or correction entry</td><td>801,529</td><td>1.65%</td></tr>
+<tr><td>No distance and no sign of a trip</td><td>401,540</td><td>0.82%</td></tr>
+<tr><td>Longer than 6 hours</td><td>14,844</td><td>0.03%</td></tr>
+<tr><td>Average speed above 80 mph</td><td>13,466</td><td>0.03%</td></tr>
+<tr><td>Drop-off before pickup</td><td>2,224</td><td>0.00%</td></tr>
+<tr><td>Pickup outside the file's month</td><td>214</td><td>0.00%</td></tr>
+</table>
 <!-- cleaning:end -->
 
 ## 🐞 What the data tried to hide
@@ -139,13 +143,14 @@ Each row is counted once, under the first rule it breaks:
 Some rows are real trips with one broken column. The first version of this project deleted many of them,
 and the result was wrong.
 
-| What it looks like | What it really is | What happens here |
-|---|---|---|
-| 946,000 trips with 0 miles | real trips, [most of them from 4 pm to 8 pm on working days](docs/experiments.md) | kept, only the distance is ignored |
-| 2 million flex fares below zero | app-booked trips, [practically none has a paid twin](docs/experiments.md) | kept, only the fare is ignored |
-| Average fare rises in December | [the flex fare column is filled differently](docs/experiments.md) | the average uses metered trips only |
-| 529,000 trips that end when they begin | one vendor sends no drop-off time | kept, only the duration is ignored |
-| A fare of $863,372 | a mistake | fares above $1,000 are ignored |
+<table>
+<tr><th width="180" align="left">What it looks like</th><th width="330" align="left">What it really is</th><th width="330" align="left">What happens here</th></tr>
+<tr><td>946,000 trips with 0 miles</td><td>real trips, <a href="docs/experiments.md">most of them from 4 pm to 8 pm on working days</a></td><td>kept, only the distance is ignored</td></tr>
+<tr><td>2 million flex fares below zero</td><td>app-booked trips, <a href="docs/experiments.md">practically none has a paid twin</a></td><td>kept, only the fare is ignored</td></tr>
+<tr><td>Average fare rises in December</td><td><a href="docs/experiments.md">the flex fare column is filled differently</a></td><td>the average uses metered trips only</td></tr>
+<tr><td>529,000 trips that end when they begin</td><td>one vendor sends no drop-off time</td><td>kept, only the duration is ignored</td></tr>
+<tr><td>A fare of $863,372</td><td>a mistake</td><td>fares above $1,000 are ignored</td></tr>
+</table>
 
 The usual one-line filter would have lost 7% of all trips, and 12% in the evening rush. December would
 have looked 7.6% busier than November, although it was 0.4% quieter.
@@ -154,32 +159,35 @@ have looked 7.6% busier than November, although it was 0.4% quieter.
 
 The path to this dashboard, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes five minutes.
 
-| | |
-|---|---|
-| 🌱 **Curiosity Before Code** | Did a taxi with zero miles drive? Mostly yes |
-| 🏛️ **The Failure Museum** | Five real mistakes that all looked fine |
-| 🕵️ **The Case of the Missing Miles** | How one doubtful sentence led to 946,000 trips |
-| 💬 **Rubaiya Asked, Claude Checked** | Four requests that changed the project |
+<table>
+<tr><th width="280" align="left"></th><th width="560" align="left"></th></tr>
+<tr><td>🌱 <b>Curiosity Before Code</b></td><td>Did a taxi with zero miles drive? Mostly yes</td></tr>
+<tr><td>🏛️ <b>The Failure Museum</b></td><td>Five real mistakes that all looked fine</td></tr>
+<tr><td>🕵️ <b>The Case of the Missing Miles</b></td><td>How one doubtful sentence led to 946,000 trips</td></tr>
+<tr><td>💬 <b>Rubaiya Asked, Claude Checked</b></td><td>Four requests that changed the project</td></tr>
+</table>
 
 ## 🧠 Decisions and their price
 
-| Decision | Why | The price |
-|---|---|---|
-| DuckDB reads the raw files directly | 48.7 million rows do not have to fit into memory | the rules are SQL inside Python |
-| Small summary files in the repository | the page runs directly after `git clone` | they are rebuilt when a rule changes |
-| Totals, never averages | every filter gives a correct average | more columns |
-| Trips per day | February is shorter than March | one more division |
+<table>
+<tr><th width="180" align="left">Decision</th><th width="330" align="left">Why</th><th width="330" align="left">The price</th></tr>
+<tr><td>DuckDB reads the raw files directly</td><td>48.7 million rows do not have to fit into memory</td><td>the rules are SQL inside Python</td></tr>
+<tr><td>Small summary files in the repository</td><td>the page runs directly after <code>git clone</code></td><td>they are rebuilt when a rule changes</td></tr>
+<tr><td>Totals, never averages</td><td>every filter gives a correct average</td><td>more columns</td></tr>
+<tr><td>Trips per day</td><td>February is shorter than March</td><td>one more division</td></tr>
+</table>
 
 All of them, with the alternatives: [technical decisions](docs/TECHNICAL_DECISIONS.md)
 
 ## 🏭 What it has to do with real work
 
-| In this project | In a company |
-|---|---|
-| Six rules, and a count for each | a data quality report |
-| Raw files, clean step, small summary, page | a data pipeline with a report at its end |
-| A test that compares the README with the data | numbers in a presentation that are still true next month |
-| Asking what the removed rows have in common | finding a broken source system |
+<table>
+<tr><th width="280" align="left">In this project</th><th width="560" align="left">In a company</th></tr>
+<tr><td>Six rules, and a count for each</td><td>a data quality report</td></tr>
+<tr><td>Raw files, clean step, small summary, page</td><td>a data pipeline with a report at its end</td></tr>
+<tr><td>A test that compares the README with the data</td><td>numbers in a presentation that are still true next month</td></tr>
+<tr><td>Asking what the removed rows have in common</td><td>finding a broken source system</td></tr>
+</table>
 
 ## 🚧 Limits
 
@@ -189,12 +197,13 @@ also says which explanations are only guesses.
 
 ## 🧪 Tests
 
-| Level | What it checks |
-|---|---|
-| Cleaning | a few invented trips with answers worked out by hand, one for each rule |
-| Summary | no trip is lost between the files, and no day of the year is missing |
-| Page | the dashboard opens, and the filters change the numbers |
-| Documents | the numbers in this README match the data, and the links work |
+<table>
+<tr><th width="280" align="left">Level</th><th width="560" align="left">What it checks</th></tr>
+<tr><td>Cleaning</td><td>a few invented trips with answers worked out by hand, one for each rule</td></tr>
+<tr><td>Summary</td><td>no trip is lost between the files, and no day of the year is missing</td></tr>
+<tr><td>Page</td><td>the dashboard opens, and the filters change the numbers</td></tr>
+<tr><td>Documents</td><td>the numbers in this README match the data, and the links work</td></tr>
+</table>
 
 ```bash
 pip install -r requirements-dev.txt

@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from experiments.report import replace_block, table
@@ -13,5 +15,9 @@ def test_a_missing_block_is_an_error_and_not_silently_skipped():
         replace_block("no block here", "x", "new")
 
 
-def test_numbers_are_aligned_to_the_right():
-    assert table(["a", "b"], [["1", "2"]]) == "| a | b |\n|---|---:|\n| 1 | 2 |"
+def test_a_table_is_840_pixels_wide_and_keeps_its_links():
+    html = table(["a", "b", "c"], [["**1**", "[two](x.md)", "`a < b`"]])
+    assert sum(int(width) for width in re.findall(r'width="(\d+)"', html)) == 840
+    assert "<td><b>1</b></td>" in html
+    assert '<td><a href="x.md">two</a></td>' in html
+    assert "<td><code>a &lt; b</code></td>" in html

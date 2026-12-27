@@ -11,10 +11,11 @@ written by the scripts.
 A real refund repeats its trip with the sign flipped, so there should be a paid twin.
 
 <!-- refunds:start -->
-| Trips with a negative fare | Rows | With a matching paid trip | Share |
-|---|---:|---:|---:|
-| All other trips | 801,531 | 716,938 | 89.4% |
-| App-booked flex fare | 2,047,089 | 1,486 | 0.1% |
+<table>
+<tr><th width="210" align="left">Trips with a negative fare</th><th width="210" align="left">Rows</th><th width="210" align="left">With a matching paid trip</th><th width="210" align="left">Share</th></tr>
+<tr><td>All other trips</td><td>801,531</td><td>716,938</td><td>89.4%</td></tr>
+<tr><td>App-booked flex fare</td><td>2,047,089</td><td>1,486</td><td>0.1%</td></tr>
+</table>
 <!-- refunds:end -->
 
 **Answer:** only for metered trips. About nine in ten have a twin, so the negative row is a correction
@@ -38,16 +39,17 @@ xychart-beta
   bar [0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.4, 0.4, 0.5, 0.7, 46.1, 46.8, 47.0, 34.1, 0.4, 0.4, 0.4, 0.4]
 ```
 
-| Pickup hour | Lost, Monday to Friday | Lost, weekend | App-booked per 100 card trips, without the lost ones | The same, with them |
-|---|---:|---:|---:|---:|
-| 14:00 | 0.5% | 0.4% | 20 | 20 |
-| 15:00 | 0.7% | 0.4% | 21 | 22 |
-| 16:00 | 46.1% | 0.4% | 12 | 23 |
-| 17:00 | 46.8% | 0.4% | 15 | 29 |
-| 18:00 | 47.0% | 0.4% | 17 | 33 |
-| 19:00 | 34.1% | 0.4% | 21 | 32 |
-| 20:00 | 0.4% | 0.4% | 34 | 34 |
-| 21:00 | 0.4% | 0.3% | 39 | 39 |
+<table>
+<tr><th width="168" align="left">Pickup hour</th><th width="168" align="left">Lost, Monday to Friday</th><th width="168" align="left">Lost, weekend</th><th width="168" align="left">App-booked per 100 card trips, without the lost ones</th><th width="168" align="left">The same, with them</th></tr>
+<tr><td>14:00</td><td>0.5%</td><td>0.4%</td><td>20</td><td>20</td></tr>
+<tr><td>15:00</td><td>0.7%</td><td>0.4%</td><td>21</td><td>22</td></tr>
+<tr><td>16:00</td><td>46.1%</td><td>0.4%</td><td>12</td><td>23</td></tr>
+<tr><td>17:00</td><td>46.8%</td><td>0.4%</td><td>15</td><td>29</td></tr>
+<tr><td>18:00</td><td>47.0%</td><td>0.4%</td><td>17</td><td>33</td></tr>
+<tr><td>19:00</td><td>34.1%</td><td>0.4%</td><td>21</td><td>32</td></tr>
+<tr><td>20:00</td><td>0.4%</td><td>0.4%</td><td>34</td><td>34</td></tr>
+<tr><td>21:00</td><td>0.4%</td><td>0.3%</td><td>39</td><td>39</td></tr>
+</table>
 <!-- missing-distance:end -->
 
 **Answer:** yes. On working days between 4 pm and 8 pm, about four in ten app-booked trips have lost
@@ -63,13 +65,14 @@ and jumps back at 8 pm, which no city does.
 **Tempting answer:** yes, the average over all trips jumps.
 
 <!-- flex-fares:start -->
-| Month | Flex: average fare | Flex: negative fares | Flex: average miles | Card: average fare |
-|---|---:|---:|---:|---:|
-| 2025-08 | $14.53 | 20.5% | 4.2 | $20.32 |
-| 2025-09 | $17.64 | 16.0% | 4.0 | $20.55 |
-| 2025-10 | $13.12 | 25.0% | 4.0 | $20.48 |
-| 2025-11 | $9.35 | 33.9% | 4.0 | $20.16 |
-| 2025-12 | $27.36 | 0.0% | 3.7 | $20.66 |
+<table>
+<tr><th width="168" align="left">Month</th><th width="168" align="left">Flex: average fare</th><th width="168" align="left">Flex: negative fares</th><th width="168" align="left">Flex: average miles</th><th width="168" align="left">Card: average fare</th></tr>
+<tr><td>2025-08</td><td>$14.53</td><td>20.5%</td><td>4.2</td><td>$20.32</td></tr>
+<tr><td>2025-09</td><td>$17.64</td><td>16.0%</td><td>4.0</td><td>$20.55</td></tr>
+<tr><td>2025-10</td><td>$13.12</td><td>25.0%</td><td>4.0</td><td>$20.48</td></tr>
+<tr><td>2025-11</td><td>$9.35</td><td>33.9%</td><td>4.0</td><td>$20.16</td></tr>
+<tr><td>2025-12</td><td>$27.36</td><td>0.0%</td><td>3.7</td><td>$20.66</td></tr>
+</table>
 <!-- flex-fares:end -->
 
 **Answer:** no. Only the flex fares jump, although their trips are not longer, and their negative
@@ -81,16 +84,17 @@ metered trips only.
 ## 4. Do the limits of 6 hours and 80 mph matter?
 
 <!-- limits:start -->
-| Remove trips that are | Rows | Share of trips with a fare and a distance |
-|---|---:|---:|
-| longer than 2 hours | 37,712 | 0.084% |
-| longer than 3 hours | 17,316 | 0.039% |
-| **longer than 6 hours** (used) | 14,163 | 0.032% |
-| longer than 12 hours | 11,892 | 0.027% |
-| faster than 50 mph | 27,272 | 0.061% |
-| faster than 60 mph | 15,733 | 0.035% |
-| **faster than 80 mph** (used) | 12,746 | 0.029% |
-| faster than 100 mph | 11,343 | 0.025% |
+<table>
+<tr><th width="180" align="left">Remove trips that are</th><th width="330" align="left">Rows</th><th width="330" align="left">Share of trips with a fare and a distance</th></tr>
+<tr><td>longer than 2 hours</td><td>37,712</td><td>0.084%</td></tr>
+<tr><td>longer than 3 hours</td><td>17,316</td><td>0.039%</td></tr>
+<tr><td><b>longer than 6 hours</b> (used)</td><td>14,163</td><td>0.032%</td></tr>
+<tr><td>longer than 12 hours</td><td>11,892</td><td>0.027%</td></tr>
+<tr><td>faster than 50 mph</td><td>27,272</td><td>0.061%</td></tr>
+<tr><td>faster than 60 mph</td><td>15,733</td><td>0.035%</td></tr>
+<tr><td><b>faster than 80 mph</b> (used)</td><td>12,746</td><td>0.029%</td></tr>
+<tr><td>faster than 100 mph</td><td>11,343</td><td>0.025%</td></tr>
+</table>
 <!-- limits:end -->
 
 **Answer:** hardly. Each limit removes about 3 trips in 10,000, and moving it changes less than one trip
@@ -103,13 +107,14 @@ in a thousand. They only stop broken clocks from spoiling the averages.
 A common way to clean this data is one line: fare, distance and duration above zero.
 
 <!-- naive-filter:start -->
-| Period | Trips kept here | Trips the one-line filter keeps | Lost |
-|---|---:|---:|---:|
-| All of 2025 | 47,488,785 | 44,144,818 | 7.0% |
-| November | 4,096,285 | 3,641,397 | 11.1% |
-| December | 4,216,377 | 4,047,315 | 4.0% |
-| Monday to Friday, 4 pm to 8 pm | 9,154,468 | 8,035,868 | 12.2% |
-| Monday to Friday, all other hours | 24,714,256 | 23,349,215 | 5.5% |
+<table>
+<tr><th width="210" align="left">Period</th><th width="210" align="left">Trips kept here</th><th width="210" align="left">Trips the one-line filter keeps</th><th width="210" align="left">Lost</th></tr>
+<tr><td>All of 2025</td><td>47,488,785</td><td>44,144,818</td><td>7.0%</td></tr>
+<tr><td>November</td><td>4,096,285</td><td>3,641,397</td><td>11.1%</td></tr>
+<tr><td>December</td><td>4,216,377</td><td>4,047,315</td><td>4.0%</td></tr>
+<tr><td>Monday to Friday, 4 pm to 8 pm</td><td>9,154,468</td><td>8,035,868</td><td>12.2%</td></tr>
+<tr><td>Monday to Friday, all other hours</td><td>24,714,256</td><td>23,349,215</td><td>5.5%</td></tr>
+</table>
 
 Trips per day from November to December: **-0.4%** with the rules used here, **+7.6%** with the one-line filter.
 <!-- naive-filter:end -->
@@ -122,10 +127,11 @@ December would look like growth.
 ## 6. Why not ask the raw data every time?
 
 <!-- speed:start -->
-| Pickups by hour, from | Size | Time for one chart |
-|---|---:|---:|
-| Raw trips | 830 MB | 1156 ms |
-| Summary files | 6 MB | 23 ms |
+<table>
+<tr><th width="180" align="left">Pickups by hour, from</th><th width="330" align="left">Size</th><th width="330" align="left">Time for one chart</th></tr>
+<tr><td>Raw trips</td><td>830 MB</td><td>1156 ms</td></tr>
+<tr><td>Summary files</td><td>6 MB</td><td>23 ms</td></tr>
+</table>
 <!-- speed:end -->
 
 **Answer:** the raw files are fast enough for one question. The page asks about ten after every

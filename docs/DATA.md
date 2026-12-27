@@ -2,25 +2,27 @@
 
 ## Where it comes from
 
-| File | Source |
-|---|---|
-| `yellow_tripdata_2025-01` to `-12.parquet` | [TLC trip record data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), 830 MB |
-| `taxi_zone_lookup.csv` | the same page, names of the 265 zones |
-| `taxi_zones.zip` | the same page, outlines of the zones |
+<table>
+<tr><th width="280" align="left">File</th><th width="560" align="left">Source</th></tr>
+<tr><td><code>yellow_tripdata_2025-01</code> to <code>-12.parquet</code></td><td><a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">TLC trip record data</a>, 830 MB</td></tr>
+<tr><td><code>taxi_zone_lookup.csv</code></td><td>the same page, names of the 265 zones</td></tr>
+<tr><td><code>taxi_zones.zip</code></td><td>the same page, outlines of the zones</td></tr>
+</table>
 
 The records come from the technology companies whose devices run in the taxis. The taxi commission
 publishes them two months later and "makes no representations as to the accuracy of these data".
 
 ## Columns used from the raw files
 
-| Raw column | Used for |
-|---|---|
-| `tpep_pickup_datetime`, `tpep_dropoff_datetime` | hour, weekday, date, duration |
-| `PULocationID` | pickup zone |
-| `DOLocationID` | proof that a trip without a distance went somewhere |
-| `trip_distance` | average distance and speed |
-| `fare_amount` | average fare, and finding refunds |
-| `payment_type` | 0 means flex fare, booked in an app with a price agreed in advance |
+<table>
+<tr><th width="280" align="left">Raw column</th><th width="560" align="left">Used for</th></tr>
+<tr><td><code>tpep_pickup_datetime</code>, <code>tpep_dropoff_datetime</code></td><td>hour, weekday, date, duration</td></tr>
+<tr><td><code>PULocationID</code></td><td>pickup zone</td></tr>
+<tr><td><code>DOLocationID</code></td><td>proof that a trip without a distance went somewhere</td></tr>
+<tr><td><code>trip_distance</code></td><td>average distance and speed</td></tr>
+<tr><td><code>fare_amount</code></td><td>average fare, and finding refunds</td></tr>
+<tr><td><code>payment_type</code></td><td>0 means flex fare, booked in an app with a price agreed in advance</td></tr>
+</table>
 
 Tips, tolls, surcharges and the number of passengers are not used.
 
@@ -28,14 +30,15 @@ Tips, tolls, surcharges and the number of passengers are not used.
 
 **`trips.parquet`**: one row for each month, weekday, hour and pickup zone
 
-| Column | Meaning |
-|---|---|
-| `month`, `weekday`, `hour`, `zone_id` | the group. Weekday 1 is Monday |
-| `trips` | all kept trips |
-| `fare_trips`, `fare` | trips with a reliable fare, and their total in dollars |
-| `measured_trips`, `miles` | trips with a distance, and their total |
-| `timed_trips`, `minutes` | trips with a duration, and their total |
-| `speed_miles`, `speed_minutes` | totals of the trips that have both |
+<table>
+<tr><th width="280" align="left">Column</th><th width="560" align="left">Meaning</th></tr>
+<tr><td><code>month</code>, <code>weekday</code>, <code>hour</code>, <code>zone_id</code></td><td>the group. Weekday 1 is Monday</td></tr>
+<tr><td><code>trips</code></td><td>all kept trips</td></tr>
+<tr><td><code>fare_trips</code>, <code>fare</code></td><td>trips with a reliable fare, and their total in dollars</td></tr>
+<tr><td><code>measured_trips</code>, <code>miles</code></td><td>trips with a distance, and their total</td></tr>
+<tr><td><code>timed_trips</code>, <code>minutes</code></td><td>trips with a duration, and their total</td></tr>
+<tr><td><code>speed_miles</code>, <code>speed_minutes</code></td><td>totals of the trips that have both</td></tr>
+</table>
 
 **`daily.parquet`**: trips for each date and borough
 

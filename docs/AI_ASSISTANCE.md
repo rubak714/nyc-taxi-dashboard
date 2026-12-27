@@ -2,16 +2,17 @@
 
 I say this openly, so that nobody has to guess: an AI assistant, Claude, did most of the building.
 
-| Part | Me | AI assistance | Tested by | Reviewed by me |
-|---|---|---|---|---|
-| Topic, from a public list of weekend projects | chose it | | | yes, own choice |
-| Go further than the list, follow [strict guidelines](../CLAUDE.md), be open about AI | asked for it | | | yes, own request |
-| Style of the page and the documents, after my measurement lab | asked for it | Claude | | not yet |
-| Cleaning rules and SQL | | Claude | [experiments](experiments.md), automatic tests | not yet |
-| Dashboard and charts | | Claude | automatic tests, looking at screenshots | not yet |
-| Tests and experiments | | Claude | they run on GitHub, except the experiments | not yet |
-| Documents, diagrams and screenshots | | Claude | links and numbers are tested | not yet |
-| [Own runs on an own computer](check-it-yourself.md) | open | guide by Claude | | not yet |
+<table>
+<tr><th width="168" align="left">Part</th><th width="168" align="left">Me</th><th width="168" align="left">AI assistance</th><th width="168" align="left">Tested by</th><th width="168" align="left">Reviewed by me</th></tr>
+<tr><td>Topic, from a public list of weekend projects</td><td>chose it</td><td></td><td></td><td>yes, own choice</td></tr>
+<tr><td>Go further than the list, follow <a href="../CLAUDE.md">strict guidelines</a>, be open about AI</td><td>asked for it</td><td></td><td></td><td>yes, own request</td></tr>
+<tr><td>Style of the page and the documents, after my measurement lab</td><td>asked for it</td><td>Claude</td><td></td><td>not yet</td></tr>
+<tr><td>Cleaning rules and SQL</td><td></td><td>Claude</td><td><a href="experiments.md">experiments</a>, automatic tests</td><td>not yet</td></tr>
+<tr><td>Dashboard and charts</td><td></td><td>Claude</td><td>automatic tests, looking at screenshots</td><td>not yet</td></tr>
+<tr><td>Tests and experiments</td><td></td><td>Claude</td><td>they run on GitHub, except the experiments</td><td>not yet</td></tr>
+<tr><td>Documents, diagrams and screenshots</td><td></td><td>Claude</td><td>links and numbers are tested</td><td>not yet</td></tr>
+<tr><td><a href="check-it-yourself.md">Own runs on an own computer</a></td><td>open</td><td>guide by Claude</td><td></td><td>not yet</td></tr>
+</table>
 
 "Not yet" is not modesty. It changes only when I have really read or run that part.
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 27 December 2026
+
+### Added
+- A test of a forecast: machine learning against two simple rules, for the 50 busiest zones
+- README parts about the real problem, and an explanation for a 10-year-old
+
+### Changed
+- The README follows the same order as my other projects, in simpler words
+- All tables have the same width, and the badges are files in the repository
+
 ## 26 December 2026
 
 ### Fixed

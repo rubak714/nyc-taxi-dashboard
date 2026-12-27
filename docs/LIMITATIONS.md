@@ -22,6 +22,8 @@
 ## What the page cannot do
 
 - It shows 2025 only. Other years can be downloaded with `--year`, but were not tested.
+- It shows no forecast. The [test of a forecast](experiments.md) covers the 50 busiest zones only, learned
+  from one single year, and fails on holidays.
 - No automatic update when new months are published.
 - The map shows where trips begin, not where they go.
 - It was tested in Chrome, on a computer and at the width of a phone.

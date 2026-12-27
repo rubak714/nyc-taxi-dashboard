@@ -139,3 +139,35 @@ click, and nobody wants to download the raw files first. Times are the middle of
 4-core machine.
 
 `python -m experiments.speed`
+
+## 7. Can next week be predicted?
+
+Somebody has to plan today where taxis will be needed next week. The question is always the same: how
+many trips will begin in this zone, in this hour, seven days from now?
+
+**Tempting answer:** use machine learning, it is always better.
+
+Three methods took the same exam. They learned from January to October, for the 50 busiest zones. November
+and December were the exam.
+The number says how far
+off a method was, compared with all trips. Smaller is better.
+
+<!-- forecast:start -->
+<table>
+<tr><th width="210" align="left">Method</th><th width="210" align="left">Whole exam</th><th width="210" align="left">Normal weeks</th><th width="210" align="left">Holiday weeks</th></tr>
+<tr><td>Same hour last week</td><td>27.4%</td><td>20.7%</td><td>53.4%</td></tr>
+<tr><td>Average of the last 4 weeks</td><td>23.7%</td><td>16.2%</td><td>52.9%</td></tr>
+<tr><td>Machine learning</td><td>22.9%</td><td>15.8%</td><td>50.4%</td></tr>
+</table>
+<!-- forecast:end -->
+
+![Line chart: how far off the three methods were in each week of November and December](diagrams/forecast.svg)
+
+**Answer:** in normal weeks, yes. But machine learning is hardly better than the plain average of the last
+four weeks, so the average is the better choice: everybody can check it. In the holiday weeks all three
+are far off. The model has never seen a Christmas, because it knows only one year.
+
+I did not improve the model after the exam. That would be like learning the answers by heart. The next
+fair step is to let it learn from 2024 as well.
+
+`python -m experiments.forecast`

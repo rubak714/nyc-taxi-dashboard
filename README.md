@@ -137,6 +137,15 @@ Each row is counted once, under the first rule it breaks:
 </table>
 <!-- cleaning:end -->
 
+<!-- forecast:start -->
+<table>
+<tr><th width="210" align="left">Method</th><th width="210" align="left">Whole exam</th><th width="210" align="left">Normal weeks</th><th width="210" align="left">Holiday weeks</th></tr>
+<tr><td>Same hour last week</td><td>27.4%</td><td>20.7%</td><td>53.4%</td></tr>
+<tr><td>Average of the last 4 weeks</td><td>23.7%</td><td>16.2%</td><td>52.9%</td></tr>
+<tr><td>Machine learning</td><td>22.9%</td><td>15.8%</td><td>50.4%</td></tr>
+</table>
+<!-- forecast:end -->
+
 ## 🐞 What the data tried to hide
 
 Some rows are real trips with one broken column. The first version of this project deleted many of them,

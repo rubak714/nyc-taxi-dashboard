@@ -21,6 +21,7 @@ A finished dashboard shows the answer. This page shows the way there, with the w
 <tr><td>Did a taxi with zero miles drive?</td><td>no</td><td><a href="experiments.md">mostly yes, the distance got lost</a></td></tr>
 <tr><td>Did fares jump in December?</td><td>yes, the average did</td><td><a href="experiments.md">no, one column changed its meaning</a></td></tr>
 <tr><td>Do the limits of 6 hours and 80 mph matter?</td><td>surely</td><td><a href="experiments.md">hardly</a></td></tr>
+<tr><td>Is machine learning better than a simple average?</td><td>of course</td><td><a href="experiments.md">hardly, and nothing helps at Christmas</a></td></tr>
 </table>
 
 ## 🏛️ The Failure Museum

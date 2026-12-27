@@ -9,6 +9,7 @@ BADGES = {
     "duckdb": ("data", "DuckDB and SQL", "#a16207"),
     "streamlit": ("page", "Streamlit", "#c2255c"),
     "altair": ("charts", "Altair", "#6d28d9"),
+    "ml": ("forecast", "scikit-learn", "#c2410c"),
     "rows": ("real trips", "48.7 million rows", "#1d63ed"),
     "license": ("license", "MIT", "#0f766e"),
 }

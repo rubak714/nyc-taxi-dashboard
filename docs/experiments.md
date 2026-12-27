@@ -167,7 +167,7 @@ off a method was, compared with all trips. Smaller is better.
 four weeks, so the average is the better choice: everybody can check it. In the holiday weeks all three
 are far off. The model has never seen a Christmas, because it knows only one year.
 
-I did not improve the model after the exam. That would be like learning the answers by heart. The next
+The model was not improved after the exam. That would be like learning the answers by heart. The next
 fair step is to let it learn from 2024 as well.
 
 `python -m experiments.forecast`

@@ -5,3 +5,4 @@ __pycache__/
 # Raw TLC files are large and re-downloadable; only data/summary is committed.
 data/raw/
 .streamlit/secrets.toml
+MY_GUIDE.md

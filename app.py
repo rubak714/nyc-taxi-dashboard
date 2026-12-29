@@ -173,6 +173,18 @@ with st.container(border=True, key="card9"):
 with st.container(border=True, key="card10"):
     section("cleaning_services", "red", "What was cleaned out")
     report = queries.cleaning_report(con, filters.months)
+    checks = queries.reconcile_months(con, filters.months)
+    if checks["difference"].ne(0).any():
+        st.warning("Trip totals disagree. Review the monthly reconciliation before reporting.")
+    with st.expander("Reconcile kept trips against the dashboard"):
+        st.caption("All weekdays and boroughs. Difference = kept trips minus dashboard trips.")
+        st.dataframe(checks, hide_index=True)
+        st.download_button(
+            "Download monthly reconciliation",
+            checks.to_csv(index=False),
+            file_name="monthly-reconciliation.csv",
+            mime="text/csv",
+        )
     raw_rows = int(report["trips"].sum())
     kept = int(report.loc[report["outcome"] == "Kept", "trips"].sum())
     st.markdown(

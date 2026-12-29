@@ -200,3 +200,28 @@ def cleaning_report(con: duckdb.DuckDBPyConnection, selected: tuple[str, ...]) -
         )
         .df()
     )
+
+
+def reconcile_months(con: duckdb.DuckDBPyConnection, selected: tuple[str, ...]) -> pd.DataFrame:
+    """Compare independently aggregated counts before any day or borough filters."""
+    return (
+        con.cursor()
+        .execute(
+            """
+        WITH kept AS (
+            SELECT month, sum(trips) AS n FROM cleaning WHERE outcome = 'Kept' GROUP BY month
+        ), dashboard AS (
+            SELECT month, sum(trips) AS n FROM trips GROUP BY month
+        )
+        SELECT month, coalesce(kept.n, 0)::BIGINT AS kept_trips,
+               coalesce(dashboard.n, 0)::BIGINT AS dashboard_trips,
+               kept_trips - dashboard_trips AS difference
+        FROM (SELECT DISTINCT unnest($months) AS month)
+        LEFT JOIN kept USING (month)
+        LEFT JOIN dashboard USING (month)
+        ORDER BY month
+        """,
+            {"months": list(selected)},
+        )
+        .df()
+    )

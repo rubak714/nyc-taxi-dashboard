@@ -276,10 +276,11 @@ Choose January 2025 and open **Reconcile kept trips against the dashboard**
 under **What was cleaned out**. Download the monthly CSV. Compare the cleaning
 summary with the sum of the trip groups before weekday and borough filters.
 
-| Month | Kept trips | Dashboard trips | Difference |
-| --- | ---: | ---: | ---: |
-| 2025-01 | 3,385,363 | 3,385,363 | 0 |
-| 2025-02 | 3,494,034 | 3,494,034 | 0 |
+<table>
+<tr><th width="210" align="left">Month</th><th width="210" align="left">Kept trips</th><th width="210" align="left">Dashboard trips</th><th width="210" align="left">Difference</th></tr>
+<tr><td>2025-01</td><td>3,385,363</td><td>3,385,363</td><td>0</td></tr>
+<tr><td>2025-02</td><td>3,494,034</td><td>3,494,034</td><td>0</td></tr>
+</table>
 
 All 12 months in the bundled 2025 summaries balanced in a Codex-assisted SQL run.
 If the difference is positive, check for missing trip groups. If negative,

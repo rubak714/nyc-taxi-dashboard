@@ -269,3 +269,19 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. This is who 
 </table>
 
 What I have reviewed myself is written in [AI assistance](docs/AI_ASSISTANCE.md). Thank you, Claude.
+
+## Check the totals before reporting
+
+Choose January 2025 and open **Reconcile kept trips against the dashboard**
+under **What was cleaned out**. Download the monthly CSV. Compare the cleaning
+summary with the sum of the trip groups before weekday and borough filters.
+
+| Month | Kept trips | Dashboard trips | Difference |
+| --- | ---: | ---: | ---: |
+| 2025-01 | 3,385,363 | 3,385,363 | 0 |
+| 2025-02 | 3,494,034 | 3,494,034 | 0 |
+
+All 12 months in the bundled 2025 summaries balanced in a Codex-assisted SQL run.
+If the difference is positive, check for missing trip groups. If negative,
+check for duplicates. A zero difference cannot detect mistakes shared by both
+summaries or offsetting errors. The query and tests were added with Codex.

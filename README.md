@@ -167,6 +167,21 @@ Thanksgiving and Christmas all three are far off. The program has seen only one 
 **Be careful with these results.** They show only yellow taxis and only 2025. Nobody wrote down the people who found no
 taxi. All limits: [known limits](docs/LIMITATIONS.md)
 
+### 🧾 Do the totals agree?
+
+The dashboard counts trips in small groups. This check adds the groups up again and compares them with the cleaning
+summary. Choose January 2025 and open **Reconcile kept trips against the dashboard** under **What was cleaned out**.
+You can download the table as a CSV file. Two of the 12 months:
+
+<table>
+<tr><th width="210" align="left">Month</th><th width="210" align="left">Kept trips</th><th width="210" align="left">Dashboard trips</th><th width="210" align="left">Difference</th></tr>
+<tr><td>2025-01</td><td>3,385,363</td><td>3,385,363</td><td>0</td></tr>
+<tr><td>2025-02</td><td>3,494,034</td><td>3,494,034</td><td>0</td></tr>
+</table>
+
+The difference is 0 in all 12 months. More than 0 would mean that groups are missing, less than 0 that something was
+counted twice. The check cannot find a mistake that is in both summaries.
+
 ## 🛠️ Tools I used, and why
 
 Each tool has one clear job:
@@ -266,23 +281,7 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. This is who 
 <tr><th width="280" align="left">Who</th><th width="560" align="left">What</th></tr>
 <tr><td>Rubaiya</td><td>Chose the project, asked for more than the basic version, and set the rules for honesty and simple language. My own review and my own runs are still open.</td></tr>
 <tr><td>Claude, an AI assistant</td><td>Designed and wrote the code, the tests, the experiments and the first version of all texts. Found the mistakes in the data.</td></tr>
+<tr><td>Codex, an AI tool from OpenAI</td><td>Added the check of the monthly totals and its tests.</td></tr>
 </table>
 
 What I have reviewed myself is written in [AI assistance](docs/AI_ASSISTANCE.md). Thank you, Claude.
-
-## Check the totals before reporting
-
-Choose January 2025 and open **Reconcile kept trips against the dashboard**
-under **What was cleaned out**. Download the monthly CSV. Compare the cleaning
-summary with the sum of the trip groups before weekday and borough filters.
-
-<table>
-<tr><th width="210" align="left">Month</th><th width="210" align="left">Kept trips</th><th width="210" align="left">Dashboard trips</th><th width="210" align="left">Difference</th></tr>
-<tr><td>2025-01</td><td>3,385,363</td><td>3,385,363</td><td>0</td></tr>
-<tr><td>2025-02</td><td>3,494,034</td><td>3,494,034</td><td>0</td></tr>
-</table>
-
-All 12 months in the bundled 2025 summaries balanced in a Codex-assisted SQL run.
-If the difference is positive, check for missing trip groups. If negative,
-check for duplicates. A zero difference cannot detect mistakes shared by both
-summaries or offsetting errors. The query and tests were added with Codex.

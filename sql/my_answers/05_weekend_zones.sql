@@ -1,0 +1,12 @@
+-- QUESTION 5
+-- Question: What are the 10 busiest zones on Saturdays and Sundays together?
+-- Why it matters: On the weekend people go to other places than on a working day.
+-- Columns: zone, trips
+-- Order: the busiest zone first
+-- Hint: Lesson 6. In the column weekday, 1 is Monday and 7 is Sunday. The README names the first
+--    three.
+-- Check it: python -m sql check 5
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

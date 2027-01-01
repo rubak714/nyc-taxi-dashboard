@@ -1,0 +1,12 @@
+-- QUESTION 4
+-- Question: How fast is a taxi in each hour of the day, in miles per hour?
+-- Why it matters: A slow hour means fewer trips for the same work.
+-- Columns: hour, mph (one decimal place)
+-- Order: hour 0 first
+-- Hint: Lesson 5. Use speed_miles and speed_minutes. An hour has 60 minutes. The README tells you
+--    the slowest hour, so you can compare.
+-- Check it: python -m sql check 4
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

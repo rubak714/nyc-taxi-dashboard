@@ -1,0 +1,12 @@
+-- QUESTION 8
+-- Question: What is the busiest hour in each borough?
+-- Why it matters: One shift plan for the whole city cannot be right for everybody.
+-- Columns: borough, hour, trips
+-- Order: the borough names from A to Z. Leave out the zones 264 and 265
+-- Hint: Lessons 9 and 10. First one row for each borough and hour, then a place for each row, then
+--    keep place 1.
+-- Check it: python -m sql check 8
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

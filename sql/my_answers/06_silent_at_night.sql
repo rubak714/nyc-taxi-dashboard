@@ -1,0 +1,12 @@
+-- QUESTION 6
+-- Question: Which zones in Staten Island had no pickup at all between 3 am and 4 am (hour 3)?
+-- Why it matters: A person who needs a taxi there at night probably has to book one.
+-- Columns: zone_id, zone
+-- Order: the smallest zone_id first
+-- Hint: Lesson 7. Trap: put the hour into the ON line, not into WHERE. Try both and look at the
+--    difference.
+-- Check it: python -m sql check 6
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

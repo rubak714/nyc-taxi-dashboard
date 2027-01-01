@@ -1,0 +1,87 @@
+{
+  "1": {
+    "rows": 9,
+    "columns": [
+      "84538e9be89b9dc9",
+      "ec2ddcbca93affaa"
+    ],
+    "any_order": "564a602668db639b"
+  },
+  "2": {
+    "rows": 12,
+    "columns": [
+      "3d818ee424db5816",
+      "4eb7e3b998da0918"
+    ],
+    "any_order": "37dc199fa411e080"
+  },
+  "3": {
+    "rows": 19,
+    "columns": [
+      "d2556ad2eb87a9f6",
+      "8d13b9c8b878ea56"
+    ],
+    "any_order": "64ee86fb88bbff1b"
+  },
+  "4": {
+    "rows": 24,
+    "columns": [
+      "def0e0453c9fe9e0",
+      "1222ff39ec31e65d"
+    ],
+    "any_order": "25b765ac29b3e7e8"
+  },
+  "5": {
+    "rows": 10,
+    "columns": [
+      "34eb97f2f2e5b0c3",
+      "ee914fb61edcd0bd"
+    ],
+    "any_order": "42e05a39f3d92dfd"
+  },
+  "6": {
+    "rows": 8,
+    "columns": [
+      "bd3f9cb37f7f751b",
+      "87581373d39969de"
+    ],
+    "any_order": "4c3b07814d867be8"
+  },
+  "7": {
+    "rows": 6,
+    "columns": [
+      "28b4cee68c2da7d4",
+      "fd86599336635b89"
+    ],
+    "any_order": "a7fc40ff3e64487e"
+  },
+  "8": {
+    "rows": 6,
+    "columns": [
+      "864a1e8f066b15ab",
+      "27f2e34fa1f2af6b",
+      "28da5b9b6295b05b"
+    ],
+    "any_order": "830f5c17f4ca0b8f"
+  },
+  "9": {
+    "rows": 5,
+    "columns": [
+      "e6430f9c5845d1aa",
+      "90ceface4cb8970c",
+      "cdc4599c02f6acde",
+      "2d88fb7e44044136"
+    ],
+    "any_order": "ca5cc6a2665e969d"
+  },
+  "10": {
+    "rows": 24,
+    "columns": [
+      "def0e0453c9fe9e0",
+      "d8323829dffca930",
+      "82b654169c4a0949",
+      "55897b48bebab10b"
+    ],
+    "any_order": "616c81dbd0ad7b3e"
+  }
+}

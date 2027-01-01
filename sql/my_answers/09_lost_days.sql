@@ -1,0 +1,11 @@
+-- QUESTION 9
+-- Question: Which 5 days lost the most trips compared with the same weekday one week before?
+-- Why it matters: Something happened on these days. A good analyst finds them before the boss asks.
+-- Columns: date, trips, week_before, difference (a negative number)
+-- Order: the biggest loss first
+-- Hint: Lesson 11. LAG(trips, 7) looks back 7 rows. First you need one row for each day.
+-- Check it: python -m sql check 9
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

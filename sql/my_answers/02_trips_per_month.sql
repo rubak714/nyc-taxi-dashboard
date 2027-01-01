@@ -1,0 +1,11 @@
+-- QUESTION 2
+-- Question: How many trips were there in each month?
+-- Why it matters: It is the simplest report there is, and every manager asks for it.
+-- Columns: month, trips
+-- Order: January first
+-- Hint: Lesson 3. The table trips already has a column called month. One pile for each month.
+-- Check it: python -m sql check 2
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

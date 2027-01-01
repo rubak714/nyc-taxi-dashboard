@@ -1,0 +1,11 @@
+-- QUESTION 1
+-- Question: On which days did Manhattan have fewer than 70,000 trips?
+-- Why it matters: A company can give drivers a free day when the city is quiet.
+-- Columns: date, trips
+-- Order: the quietest day first
+-- Hint: Lessons 1 and 2. You need the table daily, and two things must be true.
+-- Check it: python -m sql check 1
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

@@ -1,0 +1,13 @@
+-- QUESTION 10
+-- Question: For each hour of the day: which zone is the busiest, and what percent of all trips in
+--    this hour begin there?
+-- Why it matters: This is the plan for a driver: the best place to wait, hour by hour.
+-- Columns: hour, zone, trips, percent (one decimal place)
+-- Order: hour 0 first
+-- Hint: All lessons together. SUM(trips) OVER (PARTITION BY hour) gives the total of the hour
+--    without losing a row.
+-- Check it: python -m sql check 10
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

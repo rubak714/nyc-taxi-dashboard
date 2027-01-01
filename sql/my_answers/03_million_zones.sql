@@ -1,0 +1,11 @@
+-- QUESTION 3
+-- Question: Which zones had more than 1 million trips in the year?
+-- Why it matters: These few zones need a taxi at any time of the day.
+-- Columns: zone_id, trips
+-- Order: the busiest zone first
+-- Hint: Lesson 4. Ask yourself: does the number exist before or after the piles are counted?
+-- Check it: python -m sql check 3
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

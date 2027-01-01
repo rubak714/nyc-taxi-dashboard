@@ -1,0 +1,11 @@
+-- QUESTION 7
+-- Question: What percent of its trips does each borough have on Saturday and Sunday?
+-- Why it matters: If one borough is much higher, it needs its own plan for the weekend.
+-- Columns: borough, percent (one decimal place)
+-- Order: the highest percent first. Leave out the zones 264 and 265
+-- Hint: Lessons 6 and 8. SUM(CASE WHEN ... THEN trips ELSE 0 END) adds only the trips you want.
+-- Check it: python -m sql check 7
+--
+-- What the answer tells me (one sentence in my own words):
+--
+

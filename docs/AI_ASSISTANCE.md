@@ -10,6 +10,8 @@ I say this openly, so that nobody has to guess: an AI assistant, Claude, did mos
 <tr><td>Cleaning rules and SQL</td><td></td><td>Claude</td><td><a href="experiments.md">experiments</a>, automatic tests</td><td>not yet</td></tr>
 <tr><td>Dashboard and charts</td><td></td><td>Claude</td><td>automatic tests, looking at screenshots</td><td>not yet</td></tr>
 <tr><td>Forecast with machine learning</td><td></td><td>Claude had the idea and built it</td><td>an exam on two months it had not seen</td><td>not yet</td></tr>
+<tr><td><a href="../sql/README.md">SQL course</a>: lessons, hints and checker</td><td>asked for a project about SQL</td><td>Claude</td><td>automatic tests, and the same results in PostgreSQL</td><td>not yet</td></tr>
+<tr><td>Answers to the 10 SQL questions</td><td>open</td><td></td><td>the checker</td><td>not yet</td></tr>
 <tr><td>Tests and experiments</td><td></td><td>Claude</td><td>they run on GitHub, except the experiments</td><td>not yet</td></tr>
 <tr><td>Documents, diagrams and screenshots</td><td></td><td>Claude</td><td>links and numbers are tested</td><td>not yet</td></tr>
 <tr><td><a href="check-it-yourself.md">Own runs on an own computer</a></td><td>open</td><td>guide by Claude</td><td></td><td>not yet</td></tr>

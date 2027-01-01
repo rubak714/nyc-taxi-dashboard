@@ -233,7 +233,18 @@ The most important lessons from this project:
 
 The whole way, with all wrong turns: [Rubaiya's Engineering Footprints](docs/FOOTPRINTS.md)
 
-**My proof:** my own runs and screenshots go into [check it yourself](docs/check-it-yourself.md#my-own-runs). There is no
+### 🎓 Learn SQL with the same data
+
+The folder [sql](sql/README.md) is a small SQL course: 12 lessons, from the first `SELECT` to window functions. Each one
+answers a real question, such as "Is this month better than the last one?"
+
+![The database reads FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT](docs/diagrams/sql-order.svg)
+
+Then come 10 open questions for me, with hints and a checker. I have not answered one yet.
+
+### My proof
+
+My own runs and screenshots go into [check it yourself](docs/check-it-yourself.md#my-own-runs). There is no
 entry yet.
 
 ## 🚧 What is left
@@ -242,6 +253,7 @@ These steps are still open:
 
 <table>
 <tr><th width="280" align="left">Step</th><th width="560" align="left">Why it matters</th></tr>
+<tr><td>The 10 <a href="sql/README.md">SQL questions</a></td><td>They show that I can ask the data myself, without a helper.</td></tr>
 <tr><td>My own runs with screenshots</td><td>They show that I can use and explain the project myself.</td></tr>
 <tr><td>Learn from 2024 too</td><td>Then the program has seen one Christmas before the exam.</td></tr>
 <tr><td>Compare with the official monthly reports</td><td>It would find a mistake that all my own checks share.</td></tr>
@@ -255,6 +267,7 @@ app.py            the page
 taxi/             download, cleaning, queries, charts, zone shapes
 data/summary/     the small files the page reads
 experiments/      the cleaning rules on trial, the forecast, and the script for the results
+sql/              12 lessons, 10 open questions, and the checker
 tests/            automatic tests
 docs/             architecture, data, decisions, experiments, footprints
 ```
@@ -280,7 +293,7 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. This is who 
 <table>
 <tr><th width="280" align="left">Who</th><th width="560" align="left">What</th></tr>
 <tr><td>Rubaiya</td><td>Chose the project, asked for more than the basic version, and set the rules for honesty and simple language. My own review and my own runs are still open.</td></tr>
-<tr><td>Claude, an AI assistant</td><td>Designed and wrote the code, the tests, the experiments and the first version of all texts. Found the mistakes in the data.</td></tr>
+<tr><td>Claude, an AI assistant</td><td>Designed and wrote the code, the tests, the experiments, the SQL course and the first version of all texts. Found the mistakes in the data.</td></tr>
 <tr><td>Codex, an AI tool from OpenAI</td><td>Added the check of the monthly totals and its tests.</td></tr>
 </table>
 

@@ -8,7 +8,7 @@ import pytest
 
 from experiments.results import README, update
 
-PAGES = [README, Path("CHANGELOG.md"), *Path("docs").rglob("*.md")]
+PAGES = [README, Path("CHANGELOG.md"), Path("sql/README.md"), *Path("docs").rglob("*.md")]
 
 
 def jump_targets(page: Path) -> set[str]:

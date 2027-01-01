@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The three tables of the SQL course</title><desc id="d">trips and zones are connected by zone_id. daily and zones both have the borough name.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1200" height="400" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="40" y="40" width="320" height="330" rx="14" fill="#fff" stroke="#1D4ED8" stroke-width="2"/>
+<path d="M40 92V54a14 14 0 0 1 14-14h292a14 14 0 0 1 14 14v38z" fill="#1D4ED8"/>
+<text x="200" y="74" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">trips</text>
+<text x="200" y="115" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">one row: month, weekday, hour and zone</text>
+<text x="62" y="146" font-size="16" fill="#0F172A" font-weight="700" text-anchor="start" font-family="Consolas, Menlo, monospace">zone_id 🔑</text>
+<text x="62" y="180" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">month</text>
+<text x="62" y="214" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">weekday (1 is Monday)</text>
+<text x="62" y="248" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">hour (0 to 23)</text>
+<text x="62" y="282" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">trips</text>
+<text x="62" y="316" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">fare, fare_trips</text>
+<text x="62" y="350" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">speed_miles, speed_minutes</text>
+<rect x="440" y="40" width="320" height="194" rx="14" fill="#fff" stroke="#0F766E" stroke-width="2"/>
+<path d="M440 92V54a14 14 0 0 1 14-14h292a14 14 0 0 1 14 14v38z" fill="#0F766E"/>
+<text x="600" y="74" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">zones</text>
+<text x="600" y="115" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">one row: a place in New York</text>
+<text x="462" y="146" font-size="16" fill="#0F172A" font-weight="700" text-anchor="start" font-family="Consolas, Menlo, monospace">zone_id 🔑</text>
+<text x="462" y="180" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">zone (the name)</text>
+<text x="462" y="214" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">borough</text>
+<rect x="840" y="40" width="320" height="194" rx="14" fill="#fff" stroke="#BE185D" stroke-width="2"/>
+<path d="M840 92V54a14 14 0 0 1 14-14h292a14 14 0 0 1 14 14v38z" fill="#BE185D"/>
+<text x="1000" y="74" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">daily</text>
+<text x="1000" y="115" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">one row: a day and a borough</text>
+<text x="862" y="146" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">date</text>
+<text x="862" y="180" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">borough</text>
+<text x="862" y="214" font-size="16" fill="#0F172A" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">trips</text>
+<path d="M362 141H434" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+<text x="600" y="290" font-size="16" fill="#0F172A" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">JOIN zones ON zones.zone_id = trips.zone_id</text>
+<text x="600" y="320" font-size="15" fill="#0F172A" font-weight="400" text-anchor="middle">A trip knows only a number. The table zones knows the name.</text>
+</svg>

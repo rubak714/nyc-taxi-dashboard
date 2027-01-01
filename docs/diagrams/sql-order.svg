@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The order in which a database reads a query</title><desc id="d">You write SELECT first, but the database begins with FROM, then WHERE, GROUP BY, HAVING, SELECT, ORDER BY and LIMIT.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1200" height="300" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="600" y="46" font-size="22" fill="#0F172A" font-weight="700" text-anchor="middle">You write SELECT first. The database reads it fifth.</text>
+<rect x="24" y="76" width="146" height="140" rx="14" fill="#B45309"/>
+<text x="97" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="97" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">FROM</text>
+<text x="97" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">take the table</text>
+<text x="97" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">424,055 rows</text>
+<path d="M172 146H186" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="190" y="76" width="146" height="140" rx="14" fill="#6D28D9"/>
+<text x="263" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="263" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">WHERE</text>
+<text x="263" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">throw rows away</text>
+<text x="263" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">weekend only</text>
+<path d="M338 146H352" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="356" y="76" width="146" height="140" rx="14" fill="#1D4ED8"/>
+<text x="429" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="429" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">GROUP BY</text>
+<text x="429" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">make piles</text>
+<text x="429" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">one for each zone</text>
+<path d="M504 146H518" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="522" y="76" width="146" height="140" rx="14" fill="#0F766E"/>
+<text x="595" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="595" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">HAVING</text>
+<text x="595" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">throw piles away</text>
+<text x="595" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">over 100,000 trips</text>
+<path d="M670 146H684" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="688" y="76" width="146" height="140" rx="14" fill="#BE185D"/>
+<text x="761" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="761" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">SELECT</text>
+<text x="761" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">choose columns</text>
+<text x="761" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">zone, trips</text>
+<path d="M836 146H850" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="854" y="76" width="146" height="140" rx="14" fill="#B45309"/>
+<text x="927" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="927" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">ORDER BY</text>
+<text x="927" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">sort</text>
+<text x="927" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">biggest first</text>
+<path d="M1002 146H1016" stroke="#334155" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="1020" y="76" width="146" height="140" rx="14" fill="#334155"/>
+<text x="1093" y="106" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="1093" y="142" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="Consolas, Menlo, monospace">LIMIT</text>
+<text x="1093" y="168" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">stop</text>
+<text x="1093" y="194" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">only 10</text>
+<text x="600" y="252" font-size="16" fill="#0F172A" font-weight="400" text-anchor="middle">This is why WHERE cannot use a SUM: the piles do not exist yet.</text>
+<text x="600" y="276" font-size="16" fill="#0F172A" font-weight="400" text-anchor="middle">And this is why ORDER BY can use a new column name: SELECT was already there.</text>
+</svg>

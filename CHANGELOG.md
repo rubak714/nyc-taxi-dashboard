@@ -1,5 +1,10 @@
 # Changelog
 
+## 1 January 2027
+
+### Added
+- A SQL course with the taxi data: 12 lessons, 10 open questions, and a checker that gives hints
+
 ## 27 December 2026
 
 ### Added

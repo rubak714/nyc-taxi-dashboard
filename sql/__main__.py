@@ -71,7 +71,8 @@ def compare(rows: list[tuple], expected: dict) -> str:
         return "Almost: all rows are right, only the order is not. Look at ORDER BY."
     pairs = zip(found["columns"], expected["columns"], strict=True)
     wrong = [str(place) for place, (mine, right) in enumerate(pairs, start=1) if mine != right]
-    return f"Not yet: look at column {' and column '.join(wrong)}. Is it the filter, the sum or the rounding?"
+    columns = " and column ".join(wrong)
+    return f"Not yet: look at column {columns}. Is it the filter, the sum or the rounding?"
 
 
 def learn(number: int) -> None:
